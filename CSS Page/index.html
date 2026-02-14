@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cheat Sheets | CSS</title>
+  <meta name="description" content="A bright, visual CSS cheat sheet with Basic and Advanced topics." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">⌁</span>
+        <div>
+          <h1 class="brand-title">Cheat Sheets</h1>
+          <p class="brand-subtitle">Quick reference for real-world front-end work</p>
+        </div>
+      </div>
+
+      <!-- Links between folders -->
+      <nav class="tabs" aria-label="Cheat sheet navigation">
+        <a class="tab" href="../HTML Page/index.html">HTML</a>
+        <a class="tab-is-active" href="../CSS Page/index.html">CSS</a>
+        <a class="tab" href="../Java Page/index.html">JavaScript</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap layout" id="css">
+    <!-- Left menu -->
+    <aside class="menu" aria-label="CSS cheat sheet menu">
+      <div class="menu-card">
+        <h2 class="menu-title">CSS Menu</h2>
+        <p class="menu-hint">Click to expand. Sections jump to the right.</p>
+
+        <details open class="menu-group">
+          <summary>Basic</summary>
+          <ul>
+            <li><a href="#basic-selectors">Selectors</a></li>
+            <li><a href="#basic-box-model">Box model</a></li>
+            <li><a href="#basic-units">Units</a></li>
+            <li><a href="#basic-typography">Typography</a></li>
+            <li><a href="#basic-colors">Colors</a></li>
+            <li><a href="#basic-layout">Layout basics</a></li>
+          </ul>
+        </details>
+
+        <details class="menu-group">
+          <summary>Advanced</summary>
+          <ul>
+            <li><a href="#adv-specificity">Specificity & cascade</a></li>
+            <li><a href="#adv-flex">Flexbox deep</a></li>
+            <li><a href="#adv-grid">Grid deep</a></li>
+            <li><a href="#adv-responsive">Responsive patterns</a></li>
+            <li><a href="#adv-motion">Transitions & motion</a></li>
+            <li><a href="#adv-a11y">Focus & accessibility</a></li>
+            <li><a href="#adv-variables">CSS variables & theming</a></li>
+            <li><a href="#adv-container-queries">Container queries</a></li>
+          </ul>
+        </details>
+
+        <details class="menu-group">
+          <summary>CSS Reference</summary>
+          <ul>
+            <li><a href="#ref-properties">Common properties</a></li>
+            <li><a href="#ref-functions">Useful functions</a></li>
+            <li><a href="#ref-snippets">Snippets</a></li>
+          </ul>
+        </details>
+
+        <div class="menu-note">
+          <p><strong>Rule:</strong> Keep selectors low-specificity, build a spacing system, and use mobile-first.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main id="main" class="content" tabindex="-1">
+      <section class="hero">
+        <div>
+          <h2 class="hero-title">CSS Cheat Sheet</h2>
+          <p class="hero-text">
+            Focus: selectors, layout (Flex/Grid), responsive strategy, and scalable CSS architecture.
+          </p>
+        </div>
+        <div class="hero-badges" aria-label="Legend">
+          <span class="badge badge-basic">Basic</span>
+          <span class="badge badge-adv">Advanced</span>
+          <span class="badge badge-tip">Tip</span>
+        </div>
+      </section>
+
+      <!-- BASIC -->
+      <section class="card" id="basic-selectors" data-tags="selectors class id element attribute pseudo">
+        <header class="card-head">
+          <span class="badge badge-basic">Basic</span>
+          <h3>Selectors</h3>
+          <p class="muted">Target elements: keep selectors readable and reusable.</p>
+        </header>
+
+        <pre class="code"><code>/* element */
+p { }
+
+/* class (recommended) */
+.card { }
+
+/* id (avoid for styling) */
+#main { }
+
+/* attribute */
+a[target="_blank"] { }
+
+/* pseudo-class */
+a:hover { }
+input:focus-visible { }</code></pre>
+
+        <div class="callout tip">
+          <strong>Tip:</strong> Prefer classes over IDs for styling (easier to override and reuse).
+        </div>
+      </section>
+
+      <section class="card" id="basic-box-model" data-tags="box model margin border padding content box-sizing">
+        <header class="card-head">
+          <span class="badge badge-basic">Basic</span>
+          <h3>Box model</h3>
+          <p class="muted">Every element is a box: content → padding → border → margin.</p>
+        </header>
+
+        <pre class="code"><code>*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.card {
+  padding: 1rem;   /* inside the border */
+  border: 1px solid #e2e8f0;
+  margin: 1rem 0;  /* outside the border */
+}</code></pre>
+      </section>
+
+      <section class="card" id="basic-units" data-tags="units px rem em vw vh fr clamp">
+        <header class="card-head">
+          <span class="badge badge-basic">Basic</span>
+          <h3>Units</h3>
+          <p class="muted">Use rem for spacing/text, fr for grid, vw for fluid sizing.</p>
+        </header>
+
+        <pre class="code"><code>/* rem = root font size */
+padding: 1rem;
+
+/* vw = % of viewport width */
+font-size: 4vw;
+
+/* grid fraction */
+grid-template-columns: 2fr 1fr;
+
+/* responsive sizing */
+font-size: clamp(1rem, 2vw, 1.5rem);</code></pre>
+      </section>
+
+      <section class="card" id="basic-typography" data-tags="typography line-height font-family font-size">
+        <header class="card-head">
+          <span class="badge badge-basic">Basic</span>
+          <h3>Typography</h3>
+          <p class="muted">Readable defaults: line-height, max width, type scale.</p>
+        </header>
+
+        <pre class="code"><code>body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+.content {
+  max-width: 70ch; /* comfortable reading width */
+}</code></pre>
+      </section>
+
+      <section class="card" id="basic-colors" data-tags="colors hex rgb hsl contrast">
+        <header class="card-head">
+          <span class="badge badge-basic">Basic</span>
+          <h3>Colors</h3>
+          <p class="muted">Use consistent palette and maintain contrast.</p>
+        </header>
+
+        <pre class="code"><code>.btn {
+  background: #2563eb;
+  color: white;
+}
+
+.muted {
+  color: #475569;
+}</code></pre>
+      </section>
+
+      <section class="card" id="basic-layout" data-tags="layout display block inline flex grid">
+        <header class="card-head">
+          <span class="badge badge-basic">Basic</span>
+          <h3>Layout basics</h3>
+          <p class="muted">Use Flex for 1D alignment, Grid for 2D page layout.</p>
+        </header>
+
+        <pre class="code"><code>/* Flex: row alignment */
+nav ul {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Grid: page structure */
+.main {
+  display: grid;
+  gap: 2rem;
+}</code></pre>
+      </section>
+
+      <!-- ADVANCED -->
+      <section class="card" id="adv-specificity" data-tags="specificity cascade important order">
+        <header class="card-head">
+          <span class="badge badge-adv">Advanced</span>
+          <h3>Specificity & cascade</h3>
+          <p class="muted">When rules conflict: specificity → then order → then inheritance.</p>
+        </header>
+
+        <pre class="code"><code>/* Avoid high specificity */
+header nav ul li a.active { }
+
+/* Prefer low specificity */
+.nav-link.active { }
+
+/* Last rule wins if same specificity */
+.btn { background: blue; }
+.btn { background: green; }</code></pre>
+
+        <div class="callout warn">
+          <strong>Warning:</strong> Overusing <code>!important</code> is usually a sign of specificity problems.
+        </div>
+      </section>
+
+      <section class="card" id="adv-flex" data-tags="flexbox justify-content align-items flex wrap basis grow shrink">
+        <header class="card-head">
+          <span class="badge badge-adv">Advanced</span>
+          <h3>Flexbox deep</h3>
+          <p class="muted">Think: one direction. Control growth with <code>flex</code>.</p>
+        </header>
+
+        <pre class="code"><code>.row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.item {
+  flex: 1 1 240px; /* grow, shrink, basis */
+}</code></pre>
+      </section>
+
+      <section class="card" id="adv-grid" data-tags="grid repeat minmax auto-fit auto-fill areas">
+        <header class="card-head">
+          <span class="badge badge-adv">Advanced</span>
+          <h3>Grid deep</h3>
+          <p class="muted">Auto-responsive grids without media queries.</p>
+        </header>
+
+        <pre class="code"><code>.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}</code></pre>
+      </section>
+
+      <section class="card" id="adv-responsive" data-tags="responsive mobile-first min-width max-width breakpoints">
+        <header class="card-head">
+          <span class="badge badge-adv">Advanced</span>
+          <h3>Responsive patterns</h3>
+          <p class="muted">Mobile-first: start simple, enhance with <code>min-width</code>.</p>
+        </header>
+
+        <pre class="code"><code>.layout { grid-template-columns: 1fr; }
+
+@media (min-width: 768px) {
+  .layout { grid-template-columns: 2fr 1fr; }
+}</code></pre>
+      </section>
+
+      <section class="card" id="adv-motion" data-tags="transition transform hover focus animation motion">
+        <header class="card-head">
+          <span class="badge badge-adv">Advanced</span>
+          <h3>Transitions & motion</h3>
+          <p class="muted">Subtle motion makes UI feel premium.</p>
+        </header>
+
+        <pre class="code"><code>.btn {
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(2,6,23,.12);
+}</code></pre>
+      </section>
+
+      <section class="card" id="adv-a11y" data-tags="focus focus-visible outline keyboard accessibility">
+        <header class="card-head">
+          <span class="badge badge-adv">Advanced</span>
+          <h3>Focus & accessibility</h3>
+          <p class="muted">Always show keyboard focus (but avoid noisy focus for mouse clicks).</p>
+        </header>
+
+        <pre class="code"><code>a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(37,99,235,.55);
+  outline-offset: 3px;
+}</code></pre>
+      </section>
+
+      <section class="card" id="adv-variables" data-tags="css variables theming root prefers-color-scheme">
+        <header class="card-head">
+          <span class="badge badge-adv">Advanced</span>
+          <h3>CSS variables & theming</h3>
+          <p class="muted">Design tokens: colors/spacing in one place.</p>
+        </header>
+
+        <pre class="code"><code>:root {
+  --bg: white;
+  --text: #0f172a;
+  --space-2: 1rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --text: #e9ecf1;
+  }
+}</code></pre>
+      </section>
+
+      <section class="card" id="adv-container-queries" data-tags="container queries @container">
+        <header class="card-head">
+          <span class="badge badge-adv">Advanced</span>
+          <h3>Container queries</h3>
+          <p class="muted">Make components responsive to their container size, not the viewport.</p>
+        </header>
+
+        <pre class="code"><code>.panel {
+  container-type: inline-size;
+}
+
+@container (min-width: 600px) {
+  .panel {
+    display: flex;
+    gap: 1rem;
+  }
+}</code></pre>
+      </section>
+
+      <!-- REFERENCE -->
+      <section class="card" id="ref-properties" data-tags="properties common background color border padding margin display">
+        <header class="card-head">
+          <span class="badge badge-tip">Tip</span>
+          <h3>Common properties (fast list)</h3>
+          <p class="muted">The ones you’ll use daily.</p>
+        </header>
+
+        <ul class="bullets">
+          <li><code>display</code>, <code>gap</code>, <code>position</code>, <code>z-index</code></li>
+          <li><code>margin</code>, <code>padding</code>, <code>border</code>, <code>border-radius</code></li>
+          <li><code>background</code>, <code>color</code>, <code>box-shadow</code></li>
+          <li><code>font-size</code>, <code>line-height</code>, <code>font-weight</code></li>
+          <li><code>width</code>, <code>max-width</code>, <code>min-height</code>, <code>aspect-ratio</code></li>
+        </ul>
+      </section>
+
+      <section class="card" id="ref-functions" data-tags="functions clamp min max calc minmax repeat">
+        <header class="card-head">
+          <span class="badge badge-tip">Tip</span>
+          <h3>Useful functions</h3>
+          <p class="muted">Modern responsive CSS tools.</p>
+        </header>
+
+        <pre class="code"><code>clamp(min, preferred, max)
+min()
+max()
+calc()
+minmax()
+repeat()</code></pre>
+      </section>
+
+      <section class="card" id="ref-snippets" data-tags="snippets reset">
+        <header class="card-head">
+          <span class="badge badge-tip">Tip</span>
+          <h3>Snippets</h3>
+          <p class="muted">Copy-paste starting points.</p>
+        </header>
+
+        <pre class="code"><code>/* Reset */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body { margin: 0; line-height: 1.6; }
+
+/* Fluid grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}</code></pre>
+      </section>
+
+      <footer class="page-footer">
+        <p class="muted">
+          Next: build the JavaScript cheat sheet using the same layout and shared styles.
+        </p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

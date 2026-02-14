@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cheat Sheets | JavaScript</title>
+  <meta name="description" content="JavaScript cheat sheet from basic to advanced, focused on DOM, events, async, and web APIs." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">JS</div>
+        <div>
+          <h1 class="brand-title">JavaScript Cheat Sheet</h1>
+          <p class="brand-subtitle">Dark theme • DOM • Events • Async • Web APIs</p>
+        </div>
+      </div>
+
+      <!-- Link to your other cheat sheets -->
+      <nav class="tabs" aria-label="Cheat sheet navigation">
+        <a class="tab" href="../HTML Page/index.html">HTML</a>
+        <a class="tab" href="../CSS Page/index.html">CSS</a>
+        <a class="tab-is-active" href="../Java Page/index.html">JavaScript</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <!-- Left menu -->
+    <aside class="menu" aria-label="JavaScript cheat sheet menu">
+      <div class="menu-card">
+        <h2 class="menu-title">Menu</h2>
+        <p class="menu-hint">Click to expand. Jump to sections.</p>
+
+        <details open class="menu-group">
+          <summary>Topic 1 — JS Fundamentals</summary>
+          <ul>
+            <li><a href="#t1-basics">Syntax & values</a></li>
+            <li><a href="#t1-functions">Functions</a></li>
+            <li><a href="#t1-objects-arrays">Objects & arrays</a></li>
+          </ul>
+        </details>
+
+        <details class="menu-group">
+          <summary>Topic 2 — DOM & Browser (HTML/CSS integration)</summary>
+          <ul>
+            <li><a href="#t2-dom-select">Selecting & updating DOM</a></li>
+            <li><a href="#t2-events">Events</a></li>
+            <li><a href="#t2-classes-styles">Classes, styles & CSS variables</a></li>
+          </ul>
+        </details>
+
+        <details class="menu-group">
+          <summary>Topic 3 — Async & Web APIs</summary>
+          <ul>
+            <li><a href="#t3-promises">Promises & async/await</a></li>
+            <li><a href="#t3-fetch">Fetch (API calls)</a></li>
+            <li><a href="#t3-storage">Storage (localStorage)</a></li>
+          </ul>
+        </details>
+
+        <details class="menu-group">
+          <summary>Topic 4 — Advanced Patterns</summary>
+          <ul>
+            <li><a href="#t4-modules">Modules</a></li>
+            <li><a href="#t4-performance">Performance & debouncing</a></li>
+            <li><a href="#t4-errors">Error handling</a></li>
+          </ul>
+        </details>
+
+        <div class="menu-note">
+          <p><strong>Rule:</strong> JS should enhance HTML. Don’t fight the DOM—structure first, then script.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main id="main" class="content" tabindex="-1">
+      <section class="hero">
+        <div>
+          <h2 class="hero-title">From Basic → Advanced (Frontend Focus)</h2>
+          <p class="hero-text">
+            This cheat sheet is designed to connect directly to what you do with HTML and CSS:
+            DOM updates, events, forms, fetch, and UI state.
+          </p>
+        </div>
+        <div class="hero-badges" aria-label="Legend">
+          <span class="badge b-basic">Basic</span>
+          <span class="badge b-mid">Intermediate</span>
+          <span class="badge b-adv">Advanced</span>
+        </div>
+      </section>
+
+      <!-- Topic 1 -->
+      <section class="topic" aria-label="Topic 1 Fundamentals">
+        <header class="topic-head">
+          <h2>Topic 1 — JS Fundamentals</h2>
+          <p class="muted">Core language pieces you must be fast at.</p>
+        </header>
+
+        <section class="card" id="t1-basics">
+          <header class="card-head">
+            <span class="badge b-basic">Basic</span>
+            <h3>Syntax & values</h3>
+            <p class="muted">Types, variables, comparisons, and truthy/falsy.</p>
+          </header>
+
+          <pre class="code"><code>// Variables
+const name = "Duy";
+let count = 0;
+
+// Types (common)
+const n = 123;        // number
+const s = "text";     // string
+const b = true;       // boolean
+const u = undefined;  // undefined
+const z = null;       // null (intentional empty)
+
+// Truthy/falsy (falsy: 0, "", null, undefined, NaN, false)
+if ("") console.log("won't run");
+
+// Comparisons
+0 == false   // true  (coercion)  -> avoid
+0 === false  // false (strict)    -> prefer</code></pre>
+
+          <div class="callout tip">
+            <strong>Tip:</strong> Use <code>===</code> and <code>!==</code> most of the time. Avoid implicit coercion surprises.
+          </div>
+        </section>
+
+        <section class="card" id="t1-functions">
+          <header class="card-head">
+            <span class="badge b-basic">Basic</span>
+            <h3>Functions</h3>
+            <p class="muted">Declarations, expressions, arrow functions, and scope.</p>
+          </header>
+
+          <pre class="code"><code>// Declaration (hoisted)
+function add(a, b) {
+  return a + b;
+}
+
+// Expression (not hoisted same way)
+const sub = function (a, b) {
+  return a - b;
+};
+
+// Arrow function (short + lexical 'this')
+const mul = (a, b) => a * b;
+
+// Default parameters
+const greet = (who = "friend") => `Hello ${who}`;</code></pre>
+
+          <div class="callout warn">
+            <strong>Watch out:</strong> Arrow functions don’t have their own <code>this</code>. That’s good in callbacks, risky in object methods.
+          </div>
+        </section>
+
+        <section class="card" id="t1-objects-arrays">
+          <header class="card-head">
+            <span class="badge b-mid">Intermediate</span>
+            <h3>Objects & arrays</h3>
+            <p class="muted">Destructuring, spread, map/filter/reduce.</p>
+          </header>
+
+          <pre class="code"><code>// Object
+const user = { id: 1, name: "Duy", role: "dev" };
+const { name, role } = user; // destructuring
+
+// Array
+const nums = [1, 2, 3, 4];
+
+// Map: transform
+const doubled = nums.map(n => n * 2);
+
+// Filter: keep items
+const evens = nums.filter(n => n % 2 === 0);
+
+// Reduce: combine to one value
+const sum = nums.reduce((acc, n) => acc + n, 0);
+
+// Spread: copy / merge
+const updated = { ...user, role: "frontend" };</code></pre>
+        </section>
+      </section>
+
+      <!-- Topic 2 -->
+      <section class="topic" aria-label="Topic 2 DOM">
+        <header class="topic-head">
+          <h2>Topic 2 — DOM & Browser (HTML/CSS Integration)</h2>
+          <p class="muted">This is where JS becomes “frontend”.</p>
+        </header>
+
+        <section class="card" id="t2-dom-select">
+          <header class="card-head">
+            <span class="badge b-mid">Intermediate</span>
+            <h3>Selecting & updating the DOM</h3>
+            <p class="muted">Query elements and change content safely.</p>
+          </header>
+
+          <pre class="code"><code>// Select one
+const title = document.querySelector("h1");
+
+// Select many
+const links = document.querySelectorAll("nav a");
+
+// Update text safely
+title.textContent = "Updated Title";
+
+// Create and append
+const p = document.createElement("p");
+p.textContent = "Hello from JS";
+document.querySelector("main").append(p);</code></pre>
+
+          <div class="callout tip">
+            <strong>Tip:</strong> Prefer <code>textContent</code> over <code>innerHTML</code> unless you truly need HTML (security + bugs).
+          </div>
+        </section>
+
+        <section class="card" id="t2-events">
+          <header class="card-head">
+            <span class="badge b-mid">Intermediate</span>
+            <h3>Events</h3>
+            <p class="muted">Clicks, input, submit, keyboard. Use delegation for lists.</p>
+          </header>
+
+          <pre class="code"><code>// Basic listener
+document.querySelector("button")
+  .addEventListener("click", () => {
+    console.log("Clicked");
+  });
+
+// Form submit
+document.querySelector("form")
+  .addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    console.log(Object.fromEntries(data));
+  });
+
+// Event delegation (good for many items)
+document.querySelector("ul")
+  .addEventListener("click", (e) => {
+    const li = e.target.closest("li");
+    if (!li) return;
+    console.log("Clicked item:", li.textContent);
+  });</code></pre>
+
+          <div class="callout warn">
+            <strong>Common bug:</strong> Forgetting <code>e.preventDefault()</code> on forms causes page reload.
+          </div>
+        </section>
+
+        <section class="card" id="t2-classes-styles">
+          <header class="card-head">
+            <span class="badge b-mid">Intermediate</span>
+            <h3>Classes, styles & CSS variables</h3>
+            <p class="muted">Control styling by toggling classes (best practice).</p>
+          </header>
+
+          <pre class="code"><code>// Toggle a class (preferred)
+document.body.classList.toggle("dark");
+
+// Inline style (use sparingly)
+document.querySelector(".box").style.opacity = "0.5";
+
+// CSS variables (design tokens)
+document.documentElement.style
+  .setProperty("--accent", "#a855f7");</code></pre>
+
+          <div class="callout tip">
+            <strong>Tip:</strong> Use <code>classList</code> for state. Use CSS variables for theme tokens.
+          </div>
+        </section>
+      </section>
+
+      <!-- Topic 3 -->
+      <section class="topic" aria-label="Topic 3 Async">
+        <header class="topic-head">
+          <h2>Topic 3 — Async & Web APIs</h2>
+          <p class="muted">APIs, waiting for results, and UI loading states.</p>
+        </header>
+
+        <section class="card" id="t3-promises">
+          <header class="card-head">
+            <span class="badge b-mid">Intermediate</span>
+            <h3>Promises & async/await</h3>
+            <p class="muted">Cleaner async code with try/catch.</p>
+          </header>
+
+          <pre class="code"><code>// Promise chain
+fetch("/api/data")
+  .then(res => res.json())
+  .then(data => console.log(data))
+  .catch(err => console.error(err));
+
+// async/await
+async function loadData() {
+  try {
+    const res = await fetch("/api/data");
+    if (!res.ok) throw new Error("Request failed");
+    const data = await res.json();
+    return data;
+  } catch (err) {
+    console.error(err);
+    return null;
+  }
+}</code></pre>
+        </section>
+
+        <section class="card" id="t3-fetch">
+          <header class="card-head">
+            <span class="badge b-mid">Intermediate</span>
+            <h3>Fetch (API calls)</h3>
+            <p class="muted">GET and POST patterns + JSON headers.</p>
+          </header>
+
+          <pre class="code"><code>// GET
+const res = await fetch("https://api.example.com/posts");
+const posts = await res.json();
+
+// POST
+await fetch("https://api.example.com/posts", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ title: "Hello", body: "World" })
+});</code></pre>
+
+          <div class="callout tip">
+            <strong>UI rule:</strong> Always show loading state + handle error state (don’t leave users guessing).
+          </div>
+        </section>
+
+        <section class="card" id="t3-storage">
+          <header class="card-head">
+            <span class="badge b-mid">Intermediate</span>
+            <h3>Storage (localStorage)</h3>
+            <p class="muted">Persist UI preferences (theme, language).</p>
+          </header>
+
+          <pre class="code"><code>// Save
+localStorage.setItem("theme", "dark");
+
+// Read
+const theme = localStorage.getItem("theme");
+
+// Remove
+localStorage.removeItem("theme");
+
+// Store objects
+localStorage.setItem("user", JSON.stringify({ id: 1 }));
+const user = JSON.parse(localStorage.getItem("user") || "null");</code></pre>
+        </section>
+      </section>
+
+      <!-- Topic 4 -->
+      <section class="topic" aria-label="Topic 4 Advanced">
+        <header class="topic-head">
+          <h2>Topic 4 — Advanced Patterns</h2>
+          <p class="muted">Build maintainable, scalable JavaScript.</p>
+        </header>
+
+        <section class="card" id="t4-modules">
+          <header class="card-head">
+            <span class="badge b-adv">Advanced</span>
+            <h3>Modules</h3>
+            <p class="muted">Split code into files and import/export.</p>
+          </header>
+
+          <pre class="code"><code>// math.js
+export function add(a, b) { return a + b; }
+
+// app.js
+import { add } from "./math.js";
+console.log(add(2, 3));</code></pre>
+
+          <div class="callout tip">
+            <strong>Tip:</strong> In HTML use: <code>&lt;script type="module" src="app.js"&gt;&lt;/script&gt;</code>
+          </div>
+        </section>
+
+        <section class="card" id="t4-performance">
+          <header class="card-head">
+            <span class="badge b-adv">Advanced</span>
+            <h3>Performance & debouncing</h3>
+            <p class="muted">Avoid expensive work firing too frequently (scroll, input).</p>
+          </header>
+
+          <pre class="code"><code>// Debounce: run after user stops typing
+function debounce(fn, delay = 300) {
+  let t;
+  return (...args) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn(...args), delay);
+  };
+}
+
+const onSearch = debounce((e) => {
+  console.log("Search:", e.target.value);
+}, 250);
+
+document.querySelector("input[type='search']")
+  ?.addEventListener("input", onSearch);</code></pre>
+        </section>
+
+        <section class="card" id="t4-errors">
+          <header class="card-head">
+            <span class="badge b-adv">Advanced</span>
+            <h3>Error handling</h3>
+            <p class="muted">Validate assumptions, fail safely, log clearly.</p>
+          </header>
+
+          <pre class="code"><code>// Guard clause style
+const el = document.querySelector(".maybe");
+if (!el) {
+  console.warn("Expected .maybe element not found");
+} else {
+  el.textContent = "Found it";
+}
+
+// Try/catch with useful messages
+try {
+  JSON.parse("{bad json}");
+} catch (err) {
+  console.error("Invalid JSON:", err);
+}</code></pre>
+
+          <div class="callout warn">
+            <strong>Rule:</strong> Don’t swallow errors silently. Users need a readable message; devs need debug info.
+          </div>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <p class="muted">
+          Next step: we can add mini projects (tabs, modal, theme toggle, API search) using this cheat sheet layout.
+        </p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
