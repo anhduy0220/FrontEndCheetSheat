@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="dark" lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Cheat Sheets | JavaScript
+  </title>
+  <meta content="JavaScript cheat sheet from basic to advanced, focused on DOM, events, async, and practical frontend patterns." name="description"/>
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet">
+  </link>
+ </head>
+ <body>
+  <div id="top">
+  </div>
+  <a class="skip-link" href="#main">
+   Skip to content
+  </a>
+  <nav class="navbar navbar-expand-lg topbar">
+   <div class="container cs-container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="HTML_B5.html">
+     <span aria-hidden="true" class="logo">
+      ⌁
+     </span>
+     <span class="d-none d-sm-inline">
+      <span class="fw-bold">
+       Cheat Sheets
+      </span>
+      <span class="d-block small text-body-secondary">
+       Quick reference for real-world front-end work
+      </span>
+     </span>
+    </a>
+    <div class="d-flex align-items-center gap-2">
+     <div class="d-lg-none">
+      <button aria-controls="sidebar" class="btn btn-outline-primary btn-sm" data-bs-target="#sidebar" data-bs-toggle="offcanvas" type="button">
+       Menu
+      </button>
+     </div>
+     <button aria-controls="topNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#topNav" data-bs-toggle="collapse" type="button">
+      <span class="navbar-toggler-icon">
+      </span>
+     </button>
+    </div>
+    <div class="collapse navbar-collapse" id="topNav">
+     <ul class="navbar-nav ms-auto mb-2 mb-lg-0 nav nav-pills cs-tabs">
+      <li class="nav-item">
+       <a class="nav-link" href="HTML_B5.html">
+        HTML
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="CSS_B5.html">
+        CSS
+       </a>
+      </li>
+      <li class="nav-item">
+       <a aria-current="page" class="nav-link active" href="JavaScript_B5.html">
+        JavaScript
+       </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="Bootstrap_B5.html">
+         Bootstrap 5
+        </a>
+       </li>
+     </ul>
+    </div>
+   </div>
+  </nav>
+  <div class="container cs-container py-4" id="js">
+   <div class="row g-4">
+    <div class="col-12 col-lg-3">
+     <div aria-labelledby="sidebarLabel" class="offcanvas-lg offcanvas-start cs-sidebar" id="sidebar" tabindex="-1">
+      <div class="offcanvas-header d-lg-none">
+       <h5 class="offcanvas-title" id="sidebarLabel">
+        JavaScript Menu
+       </h5>
+       <button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" type="button">
+       </button>
+      </div>
+      <div class="offcanvas-body p-0">
+       <div class="menu-card">
+        <h2 class="menu-title">
+         JavaScript Menu
+        </h2>
+        <p class="menu-hint">
+         Search or expand groups, then jump to sections.
+        </p>
+        <div class="mt-3">
+         <label class="form-label small text-body-secondary mb-1" for="navSearch">
+          Quick search
+         </label>
+         <input class="form-control form-control-sm" id="navSearch" placeholder="Type to filter menu…" type="search"/>
+        </div>
+        <div class="accordion accordion-flush mt-3" id="sideNav">
+         <div class="accordion-item">
+          <h2 class="accordion-header" id="heading1">
+           <button aria-controls="collapse1" aria-expanded="true" class="accordion-button" data-bs-target="#collapse1" data-bs-toggle="collapse" type="button">
+            Fundamentals
+           </button>
+          </h2>
+          <div aria-labelledby="heading1" class="accordion-collapse collapse show" data-bs-parent="#sideNav" id="collapse1">
+           <div class="accordion-body p-0">
+            <div class="list-group list-group-flush">
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#t1-basics">
+              Syntax &amp; values
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#t1-functions">
+              Functions
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#t1-objects-arrays">
+              Objects &amp; arrays
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#js-modern-syntax">
+              Modern syntax
+             </a>
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="accordion-item">
+          <h2 class="accordion-header" id="heading2">
+           <button aria-controls="collapse2" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse2" data-bs-toggle="collapse" type="button">
+            DOM &amp; Events
+           </button>
+          </h2>
+          <div aria-labelledby="heading2" class="accordion-collapse collapse" data-bs-parent="#sideNav" id="collapse2">
+           <div class="accordion-body p-0">
+            <div class="list-group list-group-flush">
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#t2-dom-select">
+              Selecting &amp; updating DOM
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#t2-events">
+              Events
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#t2-classes-styles">
+              Classes, styles &amp; CSS variables
+             </a>
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="accordion-item">
+          <h2 class="accordion-header" id="heading3">
+           <button aria-controls="collapse3" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse3" data-bs-toggle="collapse" type="button">
+            Async &amp; Web APIs
+           </button>
+          </h2>
+          <div aria-labelledby="heading3" class="accordion-collapse collapse" data-bs-parent="#sideNav" id="collapse3">
+           <div class="accordion-body p-0">
+            <div class="list-group list-group-flush">
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#t3-promises">
+              Promises &amp; async/await
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#t3-fetch">
+              Fetch (API calls)
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#t3-storage">
+              Storage (localStorage)
+             </a>
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="accordion-item">
+          <h2 class="accordion-header" id="heading4">
+           <button aria-controls="collapse4" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse4" data-bs-toggle="collapse" type="button">
+            Advanced
+           </button>
+          </h2>
+          <div aria-labelledby="heading4" class="accordion-collapse collapse" data-bs-parent="#sideNav" id="collapse4">
+           <div class="accordion-body p-0">
+            <div class="list-group list-group-flush">
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#t4-modules">
+              Modules
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#t4-performance">
+              Performance &amp; debouncing
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#t4-errors">
+              Error handling
+             </a>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="alert alert-info mt-3 mb-0 small" role="note">
+         <strong>
+          Rule:
+         </strong>
+         Update the DOM from state. Prefer event delegation for lists.
+        </div>
+        <div class="d-grid gap-2 mt-3">
+         <button class="btn btn-outline-secondary btn-sm" onclick="window.print()" type="button">
+          Print / Save as PDF
+         </button>
+         <a class="btn btn-outline-primary btn-sm" href="#top">
+          Back to top
+         </a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="col-12 col-lg-9">
+     <main class="position-relative content" data-bs-smooth-scroll="true" data-bs-spy="scroll" data-bs-target="#sideNav" id="main" tabindex="0">
+      <section class="hero mb-4 p-0">
+       <div class="p-4 p-lg-5">
+        <div>
+         <h2 class="hero-title">
+          From Basic → Advanced (Frontend Focus)
+         </h2>
+         <p class="hero-text">
+          This cheat sheet is designed to connect directly to what you do with HTML and CSS:
+            DOM updates, events, forms, fetch, and UI state.
+         </p>
+        </div>
+        <div aria-label="Legend" class="hero-badges">
+         <span class="badge b-basic">
+          Basic
+         </span>
+         <span class="badge b-mid">
+          Intermediate
+         </span>
+         <span class="badge b-adv">
+          Advanced
+         </span>
+        </div>
+       </div>
+      </section>
+      <div class="mt-5 mb-3">
+       <h2 class="h4 fw-bold mb-1">
+        Topic 1 — JS Fundamentals
+       </h2>
+       <p class="text-body-secondary mb-0">
+        Core language pieces you must be fast at.
+       </p>
+      </div>
+      <section class="card p-0 mb-4" id="t1-basics">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge b-basic">
+          Basic
+         </span>
+         <h3>
+          Syntax &amp; values
+         </h3>
+         <p class="muted">
+          Types, variables, comparisons, and truthy/falsy.
+         </p>
+        </header>
+        <pre class="code"><code>// Variables
+const name = "Duy";
+let count = 0;
+
+// Types (common)
+const n = 123;        // number
+const s = "text";     // string
+const b = true;       // boolean
+const u = undefined;  // undefined
+const z = null;       // null (intentional empty)
+
+// Truthy/falsy (falsy: 0, "", null, undefined, NaN, false)
+if ("") console.log("won't run");
+
+// Comparisons
+0 == false   // true  (coercion)  -&gt; avoid
+0 === false  // false (strict)    -&gt; prefer</code></pre>
+        <div class="callout tip">
+         <strong>
+          Tip:
+         </strong>
+         Use
+         <code>
+          ===
+         </code>
+         and
+         <code>
+          !==
+         </code>
+         most of the time. Avoid implicit coercion surprises.
+        </div>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" id="t1-functions">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge b-basic">
+          Basic
+         </span>
+         <h3>
+          Functions
+         </h3>
+         <p class="muted">
+          Declarations, expressions, arrow functions, and scope.
+         </p>
+        </header>
+        <pre class="code"><code>// Declaration (hoisted)
+function add(a, b) {
+  return a + b;
+}
+
+// Expression (not hoisted same way)
+const sub = function (a, b) {
+  return a - b;
+};
+
+// Arrow function (short + lexical 'this')
+const mul = (a, b) =&gt; a * b;
+
+// Default parameters
+const greet = (who = "friend") =&gt; `Hello ${who}`;</code></pre>
+        <div class="callout warn">
+         <strong>
+          Watch out:
+         </strong>
+         Arrow functions don’t have their own
+         <code>
+          this
+         </code>
+         . That’s good in callbacks, risky in object methods.
+        </div>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" id="t1-objects-arrays">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge b-mid">
+          Intermediate
+         </span>
+         <h3>
+          Objects &amp; arrays
+         </h3>
+         <p class="muted">
+          Destructuring, spread, map/filter/reduce.
+         </p>
+        </header>
+        <pre class="code"><code>// Object
+const user = { id: 1, name: "Duy", role: "dev" };
+const { name, role } = user; // destructuring
+
+// Array
+const nums = [1, 2, 3, 4];
+
+// Map: transform
+const doubled = nums.map(n =&gt; n * 2);
+
+// Filter: keep items
+const evens = nums.filter(n =&gt; n % 2 === 0);
+
+// Reduce: combine to one value
+const sum = nums.reduce((acc, n) =&gt; acc + n, 0);
+
+// Spread: copy / merge
+const updated = { ...user, role: "frontend" };</code></pre>
+       </div>
+      </section>
+      <div class="mt-5 mb-3">
+       <h2 class="h4 fw-bold mb-1">
+        Topic 2 — DOM &amp; Browser (HTML/CSS Integration)
+       </h2>
+       <p class="text-body-secondary mb-0">
+        This is where JS becomes “frontend”.
+       </p>
+      </div>
+      <section class="card p-0 mb-4" id="t2-dom-select">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge b-mid">
+          Intermediate
+         </span>
+         <h3>
+          Selecting &amp; updating the DOM
+         </h3>
+         <p class="muted">
+          Query elements and change content safely.
+         </p>
+        </header>
+        <pre class="code"><code>// Select one
+const title = document.querySelector("h1");
+
+// Select many
+const links = document.querySelectorAll("nav a");
+
+// Update text safely
+title.textContent = "Updated Title";
+
+// Create and append
+const p = document.createElement("p");
+p.textContent = "Hello from JS";
+document.querySelector("main").append(p);</code></pre>
+        <div class="callout tip">
+         <strong>
+          Tip:
+         </strong>
+         Prefer
+         <code>
+          textContent
+         </code>
+         over
+         <code>
+          innerHTML
+         </code>
+         unless you truly need HTML (security + bugs).
+        </div>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" id="t2-events">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge b-mid">
+          Intermediate
+         </span>
+         <h3>
+          Events
+         </h3>
+         <p class="muted">
+          Clicks, input, submit, keyboard. Use delegation for lists.
+         </p>
+        </header>
+        <pre class="code"><code>// Basic listener
+document.querySelector("button")
+  .addEventListener("click", () =&gt; {
+    console.log("Clicked");
+  });
+
+// Form submit
+document.querySelector("form")
+  .addEventListener("submit", (e) =&gt; {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    console.log(Object.fromEntries(data));
+  });
+
+// Event delegation (good for many items)
+document.querySelector("ul")
+  .addEventListener("click", (e) =&gt; {
+    const li = e.target.closest("li");
+    if (!li) return;
+    console.log("Clicked item:", li.textContent);
+  });</code></pre>
+        <div class="callout warn">
+         <strong>
+          Common bug:
+         </strong>
+         Forgetting
+         <code>
+          e.preventDefault()
+         </code>
+         on forms causes page reload.
+        </div>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" id="t2-classes-styles">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge b-mid">
+          Intermediate
+         </span>
+         <h3>
+          Classes, styles &amp; CSS variables
+         </h3>
+         <p class="muted">
+          Control styling by toggling classes (best practice).
+         </p>
+        </header>
+        <pre class="code"><code>// Toggle a class (preferred)
+document.body.classList.toggle("dark");
+
+// Inline style (use sparingly)
+document.querySelector(".box").style.opacity = "0.5";
+
+// CSS variables (design tokens)
+document.documentElement.style
+  .setProperty("--accent", "#a855f7");</code></pre>
+        <div class="callout tip">
+         <strong>
+          Tip:
+         </strong>
+         Use
+         <code>
+          classList
+         </code>
+         for state. Use CSS variables for theme tokens.
+        </div>
+       </div>
+      </section>
+      <div class="mt-5 mb-3">
+       <h2 class="h4 fw-bold mb-1">
+        Topic 3 — Async &amp; Web APIs
+       </h2>
+       <p class="text-body-secondary mb-0">
+        APIs, waiting for results, and UI loading states.
+       </p>
+      </div>
+      <section class="card p-0 mb-4" id="t3-promises">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge b-mid">
+          Intermediate
+         </span>
+         <h3>
+          Promises &amp; async/await
+         </h3>
+         <p class="muted">
+          Cleaner async code with try/catch.
+         </p>
+        </header>
+        <pre class="code"><code>// Promise chain
+fetch("/api/data")
+  .then(res =&gt; res.json())
+  .then(data =&gt; console.log(data))
+  .catch(err =&gt; console.error(err));
+
+// async/await
+async function loadData() {
+  try {
+    const res = await fetch("/api/data");
+    if (!res.ok) throw new Error("Request failed");
+    const data = await res.json();
+    return data;
+  } catch (err) {
+    console.error(err);
+    return null;
+  }
+}</code></pre>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" id="t3-fetch">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge b-mid">
+          Intermediate
+         </span>
+         <h3>
+          Fetch (API calls)
+         </h3>
+         <p class="muted">
+          GET and POST patterns + JSON headers.
+         </p>
+        </header>
+        <pre class="code"><code>// GET
+const res = await fetch("https://api.example.com/posts");
+const posts = await res.json();
+
+// POST
+await fetch("https://api.example.com/posts", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ title: "Hello", body: "World" })
+});</code></pre>
+        <div class="callout tip">
+         <strong>
+          UI rule:
+         </strong>
+         Always show loading state + handle error state (don’t leave users guessing).
+        </div>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" id="t3-storage">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge b-mid">
+          Intermediate
+         </span>
+         <h3>
+          Storage (localStorage)
+         </h3>
+         <p class="muted">
+          Persist UI preferences (theme, language).
+         </p>
+        </header>
+        <pre class="code"><code>// Save
+localStorage.setItem("theme", "dark");
+
+// Read
+const theme = localStorage.getItem("theme");
+
+// Remove
+localStorage.removeItem("theme");
+
+// Store objects
+localStorage.setItem("user", JSON.stringify({ id: 1 }));
+const user = JSON.parse(localStorage.getItem("user") || "null");</code></pre>
+       </div>
+      </section>
+      <div class="mt-5 mb-3">
+       <h2 class="h4 fw-bold mb-1">
+        Topic 4 — Advanced Patterns
+       </h2>
+       <p class="text-body-secondary mb-0">
+        Build maintainable, scalable JavaScript.
+       </p>
+      </div>
+      <section class="card p-0 mb-4" id="t4-modules">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge b-adv">
+          Advanced
+         </span>
+         <h3>
+          Modules
+         </h3>
+         <p class="muted">
+          Split code into files and import/export.
+         </p>
+        </header>
+        <pre class="code"><code>// math.js
+export function add(a, b) { return a + b; }
+
+// app.js
+import { add } from "./math.js";
+console.log(add(2, 3));</code></pre>
+        <div class="callout tip">
+         <strong>
+          Tip:
+         </strong>
+         In HTML use:
+         <code>
+          &lt;script type="module" src="app.js"&gt;&lt;/script&gt;
+         </code>
+        </div>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" id="t4-performance">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge b-adv">
+          Advanced
+         </span>
+         <h3>
+          Performance &amp; debouncing
+         </h3>
+         <p class="muted">
+          Avoid expensive work firing too frequently (scroll, input).
+         </p>
+        </header>
+        <pre class="code"><code>// Debounce: run after user stops typing
+function debounce(fn, delay = 300) {
+  let t;
+  return (...args) =&gt; {
+    clearTimeout(t);
+    t = setTimeout(() =&gt; fn(...args), delay);
+  };
+}
+
+const onSearch = debounce((e) =&gt; {
+  console.log("Search:", e.target.value);
+}, 250);
+
+document.querySelector("input[type='search']")
+  ?.addEventListener("input", onSearch);</code></pre>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" id="t4-errors">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge b-adv">
+          Advanced
+         </span>
+         <h3>
+          Error handling
+         </h3>
+         <p class="muted">
+          Validate assumptions, fail safely, log clearly.
+         </p>
+        </header>
+        <pre class="code"><code>// Guard clause style
+const el = document.querySelector(".maybe");
+if (!el) {
+  console.warn("Expected .maybe element not found");
+} else {
+  el.textContent = "Found it";
+}
+
+// Try/catch with useful messages
+try {
+  JSON.parse("{bad json}");
+} catch (err) {
+  console.error("Invalid JSON:", err);
+}</code></pre>
+        <div class="callout warn">
+         <strong>
+          Rule:
+         </strong>
+         Don’t swallow errors silently. Users need a readable message; devs need debug info.
+        </div>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" id="js-modern-syntax">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge b-mid">
+          Intermediate
+         </span>
+         <h3>
+          Modern syntax (you’ll use daily)
+         </h3>
+         <p class="muted">
+          Small features that make code cleaner and reduce bugs.
+         </p>
+        </header>
+        <pre class="code"><code>// Destructuring
+const user = { name: "Duy", role: "Dev" };
+const { name, role } = user;
+
+// Spread / rest
+const a = [1, 2];
+const b = [...a, 3];        // [1,2,3]
+function sum(...nums){ return nums.reduce((t,n)=&gt;t+n,0); }
+
+// Optional chaining + nullish coalescing
+const city = user.address?.city ?? "Unknown";
+
+// Template strings
+const msg = `Hi ${name}, role=${role}`;</code></pre>
+        <div class="callout tip">
+         <strong>
+          Tip:
+         </strong>
+         Prefer
+         <code>
+          ===
+         </code>
+         over
+         <code>
+          ==
+         </code>
+         , and handle missing values explicitly with
+         <code>
+          ??
+         </code>
+         .
+        </div>
+       </div>
+      </section>
+      <footer class="page-footer">
+       <p class="muted">
+        Next step: Build a small TODO app (add/remove/filter) using event delegation + localStorage + Bootstrap 5 components.
+       </p>
+      </footer>
+     </main>
+    </div>
+   </div>
+  </div>
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script>
+   // Sidebar search (filters links)
+      (function () {
+        const input = document.getElementById('navSearch');
+        const list = document.querySelectorAll('#sideNav .list-group-item');
+        if (!input || !list.length) return;
+
+        input.addEventListener('input', function () {
+          const q = this.value.trim().toLowerCase();
+          list.forEach(a => {
+            const text = (a.textContent || '').toLowerCase();
+            const href = (a.getAttribute('href') || '').toLowerCase();
+            const show = !q || text.includes(q) || href.includes(q);
+            a.classList.toggle('d-none', !show);
+          });
+        });
+      })();
+
+      // Add "Copy" buttons to code blocks
+      (function () {
+        const blocks = document.querySelectorAll('pre.code');
+        if (!blocks.length) return;
+
+        blocks.forEach((pre) => {
+          const existing = pre.querySelector('button[data-copy]');
+          if (existing) return;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.copy = 'true';
+          btn.className = 'btn btn-sm btn-outline-secondary float-end mb-2';
+          btn.textContent = 'Copy';
+          btn.addEventListener('click', async () => {
+            const code = pre.querySelector('code');
+            if (!code) return;
+            try {
+              await navigator.clipboard.writeText(code.textContent);
+              btn.textContent = 'Copied!';
+              setTimeout(() => btn.textContent = 'Copy', 900);
+            } catch (e) {
+              // fallback
+              try {
+                const range = document.createRange();
+                range.selectNodeContents(code);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+                document.execCommand('copy');
+                sel.removeAllRanges();
+                btn.textContent = 'Copied!';
+              } catch (_) {
+                btn.textContent = 'Copy failed';
+              }
+              setTimeout(() => btn.textContent = 'Copy', 900);
+            }
+          });
+
+          pre.insertBefore(btn, pre.firstChild);
+        });
+      })();
+  </script>
+ </body>
+</html>

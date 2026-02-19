@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cheat Sheets | Bootstrap 5</title>
+    <meta name="description" content="Bootstrap 5 cheat sheet: Basic, Advanced, and a class memory bank." />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div id="top"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav class="navbar navbar-expand-lg topbar">
+      <div class="container cs-container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="HTML_B5.html">
+          <span class="logo" aria-hidden="true">⌁</span>
+          <span class="d-none d-sm-inline">
+            <span class="fw-bold">Cheat Sheets</span>
+            <span class="d-block small text-body-secondary">Quick reference for real-world front-end work</span>
+          </span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2">
+          <div class="d-lg-none">
+            <button
+              class="btn btn-outline-primary btn-sm"
+              type="button"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#sidebar"
+              aria-controls="sidebar"
+            >
+              Menu
+            </button>
+          </div>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#topNav"
+            aria-controls="topNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="topNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 nav nav-pills cs-tabs">
+            <li class="nav-item"><a class="nav-link" href="HTML_B5.html">HTML</a></li>
+            <li class="nav-item"><a class="nav-link" href="CSS_B5.html">CSS</a></li>
+            <li class="nav-item"><a class="nav-link" href="JavaScript_B5.html">JavaScript</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="Bootstrap_B5.html">Bootstrap 5</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container cs-container py-4" id="bootstrap">
+      <div class="row g-4">
+        <div class="col-12 col-lg-3">
+  <div class="offcanvas-lg offcanvas-start cs-sidebar" id="sidebar" tabindex="-1" aria-labelledby="sidebarLabel">
+    <div class="offcanvas-header d-lg-none">
+      <h5 class="offcanvas-title" id="sidebarLabel">Bootstrap 5 Menu</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <div class="offcanvas-body p-0">
+      <div class="menu-card">
+        <h2 class="menu-title">Bootstrap 5 Menu</h2>
+        <p class="menu-hint">Quick reference by use-case. Search, then jump to sections.</p>
+
+        <div class="mt-3">
+          <label for="navSearch" class="form-label small text-body-secondary mb-1">Quick search</label>
+          <input id="navSearch" class="form-control form-control-sm" type="search" placeholder="Type to filter menu..." />
+        </div>
+
+        <div class="accordion accordion-flush mt-3" id="sideNav">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingBasic">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBasic" aria-expanded="true" aria-controls="collapseBasic">
+                Basic
+              </button>
+            </h2>
+            <div id="collapseBasic" class="accordion-collapse collapse show" aria-labelledby="headingBasic" data-bs-parent="#sideNav">
+              <div class="accordion-body p-0">
+                <div class="list-group list-group-flush">
+                  <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-setup">Setup & Page Structure</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-layout">Layout Essentials</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-typography">Typography & Text Utilities</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-colors">Color System</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-uiblocks">UI Blocks</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-feedback">Buttons, Badges & Alerts</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-tables">Tables</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-forms">Forms</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingAdvanced">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAdvanced" aria-expanded="false" aria-controls="collapseAdvanced">
+                Advanced
+              </button>
+            </h2>
+            <div id="collapseAdvanced" class="accordion-collapse collapse" aria-labelledby="headingAdvanced" data-bs-parent="#sideNav">
+              <div class="accordion-body p-0">
+                <div class="list-group list-group-flush">
+                  <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-grid">Grid Power Tools</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-forms">Forms Validation & Layout</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-components">Interactive Components</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-helpers">Positioning & Responsive Helpers</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-recipes">Copy/Paste Layout Recipes</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingClasses">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseClasses" aria-expanded="false" aria-controls="collapseClasses">
+                Bootstrap Classes (Memory Bank)
+              </button>
+            </h2>
+            <div id="collapseClasses" class="accordion-collapse collapse" aria-labelledby="headingClasses" data-bs-parent="#sideNav">
+              <div class="accordion-body p-0">
+                <div class="list-group list-group-flush">
+                  <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#class-layout">Layout & Display</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#class-spacing">Spacing</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#class-typography">Typography</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#class-colors">Colors</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#class-sizing">Sizing</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#class-borders">Borders & Effects</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#class-position">Position & Layering</a>
+<a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#class-families">Component Class Families</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-info mt-3 mb-0 small" role="note">
+          <strong>Memory trick:</strong> Most utilities follow <code>{property}-{breakpoint?}-{value}</code>.
+          Example: <code>px-lg-4</code>, <code>d-md-flex</code>, <code>text-bg-dark</code>.
+        </div>
+
+        <div class="d-grid gap-2 mt-3">
+          <button class="btn btn-outline-secondary btn-sm" type="button" onclick="window.print()">Print / Save as PDF</button>
+          <a class="btn btn-outline-primary btn-sm" href="#top">Back to top</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+        <div class="col-12 col-lg-9">
+          <main
+            id="main"
+            class="position-relative content"
+            tabindex="0"
+            data-bs-spy="scroll"
+            data-bs-target="#sideNav"
+            data-bs-smooth-scroll="true"
+          >
+            <section class="hero mb-4 p-0">
+  <div class="p-4 p-lg-5">
+    <div>
+      <h2 class="hero-title">Bootstrap 5 - W3Schools-style Quick Reference</h2>
+      <p class="hero-text">
+        Focus on what you will actually use day-to-day: layout, utilities, and common components -
+        plus a memory bank of class families.
+      </p>
+    </div>
+
+    <div class="hero-badges" aria-label="Legend">
+      <span class="badge b-basic">Basic</span>
+      <span class="badge b-mid">Intermediate</span>
+      <span class="badge b-adv">Advanced</span>
+    </div>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="basic-setup">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-basic">Basic</span>
+      <h3>Setup & Page Structure</h3>
+      <p class="muted">Start quickly: include Bootstrap, then your shared style.css. Use containers for page width.</p>
+    </header>
+    <div class="grid2">
+  <div class="mini">
+    <h4 class="h6 mb-2">Starter template (CDN)</h4>
+    <pre class="code"><code>&lt;!doctype html&gt;
+&lt;html lang="en" data-bs-theme="dark"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;
+    &lt;title&gt;My Bootstrap Page&lt;/title&gt;
+
+    &lt;link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    /&gt;
+    &lt;link rel="stylesheet" href="style.css" /&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;h1 class="text-center my-4"&gt;Hello Bootstrap&lt;/h1&gt;
+
+    &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  </div>
+
+  <div class="mini">
+    <h4 class="h6 mb-2">Containers</h4>
+    <ul class="bullets">
+      <li><code>container</code> - centered, responsive max-width</li>
+      <li><code>container-fluid</code> - full width</li>
+      <li><code>container-lg</code> - fluid until lg, then fixed width</li>
+    </ul>
+    <pre class="code"><code>&lt;div class="container py-4"&gt;...&lt;/div&gt;
+&lt;div class="container-fluid py-4"&gt;...&lt;/div&gt;
+&lt;div class="container-lg py-4"&gt;...&lt;/div&gt;</code></pre>
+    <div class="callout tip mt-3">
+      <strong>Rule:</strong> Load Bootstrap CSS first, then your custom CSS (so your overrides win).
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="basic-layout">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-basic">Basic</span>
+      <h3>Layout Essentials (Grid + Responsive)</h3>
+      <p class="muted">Use the grid to build responsive layouts without writing custom media queries.</p>
+    </header>
+    <p class="mb-3">
+  Bootstrap layout is mostly: <code>container</code> -> <code>row</code> -> <code>col</code>. Add
+  responsive sizes like <code>col-md-6</code> and use gutters like <code>g-3</code>.
+</p>
+
+<div class="table-responsive mb-3">
+  <table class="table table-sm table-bordered align-middle mb-0">
+    <thead class="table-dark">
+      <tr>
+        <th>Breakpoint</th>
+        <th>Infix</th>
+        <th>Min width</th>
+        <th>Typical use</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>sm</td><td><code>-sm</code></td><td>&gt;= 576px</td><td>phones landscape</td></tr>
+      <tr><td>md</td><td><code>-md</code></td><td>&gt;= 768px</td><td>tablets</td></tr>
+      <tr><td>lg</td><td><code>-lg</code></td><td>&gt;= 992px</td><td>small laptops</td></tr>
+      <tr><td>xl</td><td><code>-xl</code></td><td>&gt;= 1200px</td><td>desktops</td></tr>
+      <tr><td>xxl</td><td><code>-xxl</code></td><td>&gt;= 1400px</td><td>large screens</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<pre class="code"><code>&lt;!-- 1 -&gt; 2 -&gt; 3 columns, responsive --&gt;
+&lt;div class="container"&gt;
+  &lt;div class="row g-3"&gt;
+    &lt;div class="col-12 col-md-6 col-lg-4"&gt;
+      &lt;div class="card h-100"&gt;
+        &lt;div class="card-body"&gt;Card 1&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="col-12 col-md-6 col-lg-4"&gt;
+      &lt;div class="card h-100"&gt;
+        &lt;div class="card-body"&gt;Card 2&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="col-12 col-md-6 col-lg-4"&gt;
+      &lt;div class="card h-100"&gt;
+        &lt;div class="card-body"&gt;Card 3&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Gutters --&gt;
+&lt;div class="row g-4"&gt;...&lt;/div&gt;
+&lt;div class="row gx-5 gy-2"&gt;...&lt;/div&gt;</code></pre>
+
+<div class="callout warn mt-3">
+  <strong>Remember:</strong> <code>col-md-6</code> means md and up (md, lg, xl, xxl).
+</div>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="basic-typography">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-basic">Basic</span>
+      <h3>Typography & Text Utilities</h3>
+      <p class="muted">Headings, alignment, weight/style, truncation, and list helpers.</p>
+    </header>
+    <div class="grid2">
+  <div class="mini">
+    <h4 class="h6 mb-2">Headings and display</h4>
+    <pre class="code"><code>&lt;h1&gt;h1. Bootstrap heading&lt;/h1&gt;
+&lt;h2 class="h4"&gt;Use .h1-.h6 on any element&lt;/h2&gt;
+
+&lt;p class="lead"&gt;Lead paragraph text.&lt;/p&gt;
+
+&lt;h1 class="display-4"&gt;Display 4&lt;/h1&gt;</code></pre>
+  </div>
+
+  <div class="mini">
+    <h4 class="h6 mb-2">Text utilities</h4>
+    <pre class="code"><code>&lt;p class="text-center"&gt;Centered&lt;/p&gt;
+&lt;p class="text-end text-md-start"&gt;End on mobile, start on md+&lt;/p&gt;
+
+&lt;p class="fw-semibold fst-italic"&gt;Semi-bold italic&lt;/p&gt;
+&lt;p class="text-uppercase"&gt;Uppercase&lt;/p&gt;
+
+&lt;p class="text-truncate" style="max-width: 240px;"&gt;
+  This is a very long sentence that will truncate...
+&lt;/p&gt;
+
+&lt;ul class="list-unstyled"&gt;
+  &lt;li&gt;No bullets&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ul class="list-inline"&gt;
+  &lt;li class="list-inline-item"&gt;One&lt;/li&gt;
+  &lt;li class="list-inline-item"&gt;Two&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="basic-colors">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-basic">Basic</span>
+      <h3>Color System (Text + Background + Emphasis)</h3>
+      <p class="muted">Text and background color classes + subtle backgrounds + opacity helpers.</p>
+    </header>
+    <pre class="code"><code>&lt;p class="text-primary"&gt;Primary text&lt;/p&gt;
+&lt;p class="text-body-secondary"&gt;Secondary text&lt;/p&gt;
+
+&lt;div class="p-3 bg-dark text-white"&gt;Dark background&lt;/div&gt;
+&lt;div class="p-3 bg-primary-subtle"&gt;Subtle primary background (5.3+)&lt;/div&gt;
+
+&lt;span class="badge text-bg-success"&gt;text-bg-* sets contrast for you&lt;/span&gt;
+
+&lt;div class="p-3 bg-primary bg-opacity-25"&gt;Background opacity 25%&lt;/div&gt;</code></pre>
+<ul class="bullets">
+  <li><code>text-*</code>: primary, success, danger, warning, info, light, dark</li>
+  <li><code>bg-*</code>: same family for backgrounds</li>
+  <li><code>text-bg-*</code>: easiest for badges/pills/cards</li>
+</ul>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="basic-uiblocks">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-basic">Basic</span>
+      <h3>UI Blocks (Cards + Images)</h3>
+      <p class="muted">Most pages are cards + images + spacing utilities. Learn these and you can build fast.</p>
+    </header>
+    <div class="grid2">
+  <div class="mini">
+    <h4 class="h6 mb-2">Cards (core pattern)</h4>
+    <pre class="code"><code>&lt;div class="card"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h5 class="card-title"&gt;Card title&lt;/h5&gt;
+    &lt;p class="card-text text-body-secondary"&gt;Short description.&lt;/p&gt;
+    &lt;a class="btn btn-primary btn-sm" href="#"&gt;Action&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+
+  <div class="mini">
+    <h4 class="h6 mb-2">Images</h4>
+    <pre class="code"><code>&lt;img class="img-fluid rounded-3" src="..." alt="..." /&gt;
+
+&lt;img class="img-thumbnail" src="..." alt="..." /&gt;
+
+&lt;img class="rounded-circle" src="..." alt="..." width="120" height="120" /&gt;
+
+&lt;figure class="figure"&gt;
+  &lt;img class="figure-img img-fluid rounded" src="..." alt="..." /&gt;
+  &lt;figcaption class="figure-caption"&gt;Caption&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+  </div>
+</div>
+
+<div class="callout tip mt-3">
+  <strong>Real workflow:</strong> Use Bootstrap for layout/spacing, then add small custom tweaks in <code>style.css</code>.
+</div>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="basic-feedback">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-basic">Basic</span>
+      <h3>Buttons, Badges & Alerts (Feedback UI)</h3>
+      <p class="muted">Buttons for actions. Badges and alerts for status and feedback.</p>
+    </header>
+    <pre class="code"><code>&lt;!-- Buttons --&gt;
+&lt;button class="btn btn-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-outline-light"&gt;Outline&lt;/button&gt;
+&lt;button class="btn btn-secondary btn-sm" disabled&gt;Disabled&lt;/button&gt;
+
+&lt;div class="btn-group" role="group" aria-label="Button group"&gt;
+  &lt;button class="btn btn-secondary"&gt;Left&lt;/button&gt;
+  &lt;button class="btn btn-secondary"&gt;Middle&lt;/button&gt;
+  &lt;button class="btn btn-secondary"&gt;Right&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- Badges --&gt;
+&lt;span class="badge text-bg-warning"&gt;New&lt;/span&gt;
+&lt;span class="badge rounded-pill text-bg-info"&gt;Pill&lt;/span&gt;
+
+&lt;!-- Alerts --&gt;
+&lt;div class="alert alert-success" role="alert"&gt;Success alert&lt;/div&gt;
+
+&lt;div class="alert alert-warning alert-dismissible fade show" role="alert"&gt;
+  Dismissible alert
+  &lt;button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="basic-tables">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-basic">Basic</span>
+      <h3>Tables (Data Display)</h3>
+      <p class="muted">Table styling is quick with table modifiers. Always make tables responsive.</p>
+    </header>
+    <pre class="code"><code>&lt;div class="table-responsive"&gt;
+  &lt;table class="table table-striped table-hover table-bordered table-sm align-middle"&gt;
+    &lt;thead class="table-dark"&gt;
+      &lt;tr&gt;
+        &lt;th&gt;#&lt;/th&gt;
+        &lt;th&gt;Name&lt;/th&gt;
+        &lt;th&gt;Status&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;1&lt;/td&gt;
+        &lt;td&gt;Item&lt;/td&gt;
+        &lt;td&gt;&lt;span class="badge text-bg-success"&gt;OK&lt;/span&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+<div class="callout tip">
+  <strong>Tip:</strong> Always wrap tables in <code>table-responsive</code> on small screens.
+</div>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="basic-forms">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-basic">Basic</span>
+      <h3>Forms (Core Inputs)</h3>
+      <p class="muted">Form controls, checkboxes/switches, input groups, and floating labels.</p>
+    </header>
+    <pre class="code"><code>&lt;form class="row g-3"&gt;
+  &lt;div class="col-12 col-md-6"&gt;
+    &lt;label class="form-label" for="email"&gt;Email&lt;/label&gt;
+    &lt;input class="form-control" id="email" type="email" placeholder="name@example.com" /&gt;
+  &lt;/div&gt;
+
+  &lt;div class="col-12 col-md-6"&gt;
+    &lt;label class="form-label" for="role"&gt;Role&lt;/label&gt;
+    &lt;select class="form-select" id="role"&gt;
+      &lt;option selected&gt;Choose...&lt;/option&gt;
+      &lt;option&gt;Admin&lt;/option&gt;
+      &lt;option&gt;User&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+
+  &lt;div class="col-12"&gt;
+    &lt;div class="form-check"&gt;
+      &lt;input class="form-check-input" id="agree" type="checkbox" /&gt;
+      &lt;label class="form-check-label" for="agree"&gt;I agree&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="col-12 col-md-6"&gt;
+    &lt;div class="input-group"&gt;
+      &lt;span class="input-group-text"&gt;@&lt;/span&gt;
+      &lt;input class="form-control" placeholder="username" /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="col-12"&gt;
+    &lt;div class="form-floating"&gt;
+      &lt;input class="form-control" id="floatingName" placeholder="Name" /&gt;
+      &lt;label for="floatingName"&gt;Floating label&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="col-12"&gt;
+    &lt;button class="btn btn-primary" type="submit"&gt;Submit&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+<div class="callout warn">
+  <strong>Always:</strong> Use a real <code>&lt;label&gt;</code> for accessibility (do not rely on placeholders).
+</div>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="adv-grid">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-adv">Advanced</span>
+      <h3>Grid Power Tools (More Control)</h3>
+      <p class="muted">Offsets, ordering, nesting, and more precise column sizing strategies.</p>
+    </header>
+    <ul class="bullets">
+  <li><strong>Sizing:</strong> mix <code>col-6</code>, <code>col-md-4</code>, <code>col-lg-3</code> to control spans.</li>
+  <li><strong>Auto layout:</strong> use <code>col</code> to split remaining space evenly.</li>
+  <li><strong>Offset:</strong> <code>offset-md-2</code> to push columns right.</li>
+  <li><strong>Order:</strong> <code>order-*</code> to rearrange visually on different breakpoints.</li>
+  <li><strong>Nesting:</strong> put a <code>row</code> inside a <code>col</code>.</li>
+</ul>
+
+<pre class="code"><code>&lt;div class="row g-3"&gt;
+  &lt;div class="col-12 col-md-8"&gt;
+    &lt;div class="p-3 border rounded-3"&gt;Main&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="col-12 col-md-4"&gt;
+    &lt;div class="p-3 border rounded-3"&gt;Sidebar&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Offsets and order --&gt;
+&lt;div class="row"&gt;
+  &lt;div class="col-md-4 order-md-2"&gt;Second on md+&lt;/div&gt;
+  &lt;div class="col-md-8 order-md-1"&gt;First on md+&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="row"&gt;
+  &lt;div class="col-md-4 offset-md-2"&gt;Offset column&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Nesting --&gt;
+&lt;div class="row"&gt;
+  &lt;div class="col-12 col-lg-6"&gt;
+    &lt;div class="row g-2"&gt;
+      &lt;div class="col-6"&gt;Nested A&lt;/div&gt;
+      &lt;div class="col-6"&gt;Nested B&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="adv-forms">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-adv">Advanced</span>
+      <h3>Forms Pro (Validation + Layout)</h3>
+      <p class="muted">Add validation and use layout patterns for professional forms.</p>
+    </header>
+    <pre class="code"><code>&lt;!-- Size --&gt;
+&lt;input class="form-control form-control-sm" placeholder="Small" /&gt;
+&lt;input class="form-control" placeholder="Default" /&gt;
+&lt;input class="form-control form-control-lg" placeholder="Large" /&gt;
+
+&lt;!-- Validation --&gt;
+&lt;form class="was-validated"&gt;
+  &lt;div class="mb-3"&gt;
+    &lt;label class="form-label" for="v1"&gt;Email&lt;/label&gt;
+    &lt;input class="form-control" id="v1" type="email" required /&gt;
+    &lt;div class="invalid-feedback"&gt;Please enter a valid email.&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;button class="btn btn-primary" type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- Horizontal layout --&gt;
+&lt;form&gt;
+  &lt;div class="row mb-3"&gt;
+    &lt;label class="col-sm-3 col-form-label" for="h1"&gt;Email&lt;/label&gt;
+    &lt;div class="col-sm-9"&gt;
+      &lt;input class="form-control" id="h1" type="email" /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+<div class="callout tip">
+  <strong>Tip:</strong> Validation styles appear when the form has <code>was-validated</code> or you add <code>is-valid</code>/<code>is-invalid</code>.
+</div>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="adv-components">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-adv">Advanced</span>
+      <h3>Interactive Components (JS-powered)</h3>
+      <p class="muted">Modals, offcanvas, dropdowns, collapse/accordion, toasts, tooltips, popovers.</p>
+    </header>
+    <p class="mb-3">
+  These components need <strong>Bootstrap bundle JS</strong>:
+  <code>modal</code>, <code>offcanvas</code>, <code>dropdown</code>, <code>toast</code>, <code>tooltip</code>, <code>popover</code>.
+</p>
+
+<pre class="code"><code>&lt;!-- Modal trigger --&gt;
+&lt;button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#demoModal"&gt;
+  Open modal
+&lt;/button&gt;
+
+&lt;div class="modal fade" id="demoModal" tabindex="-1" aria-hidden="true"&gt;
+  &lt;div class="modal-dialog"&gt;
+    &lt;div class="modal-content"&gt;
+      &lt;div class="modal-header"&gt;
+        &lt;h5 class="modal-title"&gt;Title&lt;/h5&gt;
+        &lt;button class="btn-close" data-bs-dismiss="modal"&gt;&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class="modal-body"&gt;Content&lt;/div&gt;
+      &lt;div class="modal-footer"&gt;
+        &lt;button class="btn btn-secondary" data-bs-dismiss="modal"&gt;Close&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Offcanvas trigger --&gt;
+&lt;button class="btn btn-outline-primary" data-bs-toggle="offcanvas" data-bs-target="#demoCanvas"&gt;
+  Open offcanvas
+&lt;/button&gt;
+
+&lt;div class="offcanvas offcanvas-start" id="demoCanvas" tabindex="-1"&gt;
+  &lt;div class="offcanvas-header"&gt;
+    &lt;h5 class="offcanvas-title"&gt;Menu&lt;/h5&gt;
+    &lt;button class="btn-close" data-bs-dismiss="offcanvas"&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="offcanvas-body"&gt;Links...&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Dropdown --&gt;
+&lt;div class="dropdown"&gt;
+  &lt;button class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown"&gt;
+    Dropdown
+  &lt;/button&gt;
+  &lt;ul class="dropdown-menu"&gt;
+    &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;Action&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+
+<div class="grid2">
+  <div class="mini">
+    <h4 class="h6 mb-2">Tooltips (init snippet)</h4>
+    <pre class="code"><code>&lt;!-- 1) Add attribute --&gt;
+&lt;button class="btn btn-outline-light" data-bs-toggle="tooltip" title="Tooltip text"&gt;
+  Hover me
+&lt;/button&gt;
+
+&lt;!-- 2) Initialize once --&gt;
+&lt;script&gt;
+  const triggers = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+  triggers.forEach((el) =&gt; new bootstrap.Tooltip(el));
+&lt;/script&gt;</code></pre>
+  </div>
+
+  <div class="mini">
+    <h4 class="h6 mb-2">Popovers (init snippet)</h4>
+    <pre class="code"><code>&lt;button
+  class="btn btn-outline-light"
+  data-bs-toggle="popover"
+  data-bs-title="Popover title"
+  data-bs-content="Popover content"&gt;
+  Click me
+&lt;/button&gt;
+
+&lt;script&gt;
+  const triggers = document.querySelectorAll('[data-bs-toggle="popover"]');
+  triggers.forEach((el) =&gt; new bootstrap.Popover(el));
+&lt;/script&gt;</code></pre>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="adv-helpers">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-adv">Advanced</span>
+      <h3>Positioning & Responsive Helpers</h3>
+      <p class="muted">Position overlays, use stacks, ratio, overflow, and z-index utilities.</p>
+    </header>
+    <pre class="code"><code>&lt;!-- Position helpers: badge on icon --&gt;
+&lt;button class="btn btn-primary position-relative"&gt;
+  Inbox
+  &lt;span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger"&gt;
+    9+
+    &lt;span class="visually-hidden"&gt;unread messages&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/button&gt;
+
+&lt;!-- Stacks --&gt;
+&lt;div class="hstack gap-3"&gt;
+  &lt;div class="p-2 border rounded"&gt;Left&lt;/div&gt;
+  &lt;div class="p-2 border rounded ms-auto"&gt;Right (ms-auto)&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="vstack gap-2"&gt;
+  &lt;div class="p-2 border rounded"&gt;Item&lt;/div&gt;
+  &lt;div class="p-2 border rounded"&gt;Item&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Ratio --&gt;
+&lt;div class="ratio ratio-16x9"&gt;
+  &lt;iframe src="..." title="Video"&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+
+&lt;!-- Overflow --&gt;
+&lt;div class="overflow-auto" style="max-height: 120px;"&gt;
+  ... long content ...
+&lt;/div&gt;
+
+&lt;!-- Z-index --&gt;
+&lt;div class="position-fixed bottom-0 end-0 p-3 z-3"&gt;
+  &lt;div class="toast show"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<ul class="bullets">
+  <li><code>visually-hidden</code> is for screen readers (accessible labels).</li>
+  <li><code>ms-auto</code> is the "push to the right" trick inside flex/hstack.</li>
+</ul>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="adv-recipes">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-adv">Advanced</span>
+      <h3>Copy/Paste Layout Recipes</h3>
+      <p class="muted">Reusable patterns you can drop into any project.</p>
+    </header>
+    <div class="accordion" id="recipesAcc">
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="r1h">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#r1">
+        Recipe: Landing hero section
+      </button>
+    </h2>
+    <div id="r1" class="accordion-collapse collapse show" data-bs-parent="#recipesAcc">
+      <div class="accordion-body">
+        <pre class="code"><code>&lt;section class="py-5"&gt;
+  &lt;div class="container"&gt;
+    &lt;div class="row align-items-center g-4"&gt;
+      &lt;div class="col-12 col-lg-6"&gt;
+        &lt;h1 class="display-5 fw-bold mb-2"&gt;Build faster with Bootstrap&lt;/h1&gt;
+        &lt;p class="lead text-body-secondary"&gt;
+          Use utilities + components for quick, consistent UI.
+        &lt;/p&gt;
+
+        &lt;div class="d-flex gap-2 flex-wrap"&gt;
+          &lt;a class="btn btn-primary" href="#"&gt;Get started&lt;/a&gt;
+          &lt;a class="btn btn-outline-light" href="#"&gt;View docs&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class="col-12 col-lg-6"&gt;
+        &lt;div class="p-4 border rounded-4 shadow-sm"&gt;
+          &lt;p class="mb-0 text-body-secondary"&gt;Put an image or demo here.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="r2h">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#r2">
+        Recipe: Responsive features card grid
+      </button>
+    </h2>
+    <div id="r2" class="accordion-collapse collapse" data-bs-parent="#recipesAcc">
+      <div class="accordion-body">
+        <pre class="code"><code>&lt;section class="py-5"&gt;
+  &lt;div class="container"&gt;
+    &lt;div class="d-flex justify-content-between align-items-end gap-3 mb-3"&gt;
+      &lt;div&gt;
+        &lt;h2 class="h4 mb-1"&gt;Features&lt;/h2&gt;
+        &lt;p class="text-body-secondary mb-0"&gt;Short description.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;a class="btn btn-outline-primary btn-sm" href="#"&gt;See all&lt;/a&gt;
+    &lt;/div&gt;
+
+    &lt;div class="row g-3"&gt;
+      &lt;div class="col-12 col-md-6 col-lg-4"&gt;
+        &lt;div class="card h-100"&gt;
+          &lt;div class="card-body"&gt;
+            &lt;span class="badge text-bg-primary mb-2"&gt;New&lt;/span&gt;
+            &lt;h3 class="h6"&gt;Fast layout&lt;/h3&gt;
+            &lt;p class="text-body-secondary mb-0"&gt;Grid + utilities.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="r3h">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#r3">
+        Recipe: Sticky sidebar + offcanvas (like this cheat sheet)
+      </button>
+    </h2>
+    <div id="r3" class="accordion-collapse collapse" data-bs-parent="#recipesAcc">
+      <div class="accordion-body">
+        <pre class="code"><code>&lt;!-- Desktop: sticky sidebar, Mobile: offcanvas --&gt;
+&lt;div class="row g-4"&gt;
+  &lt;div class="col-12 col-lg-3"&gt;
+    &lt;div class="offcanvas-lg offcanvas-start cs-sidebar" id="sidebar"&gt;
+      &lt;div class="offcanvas-body p-0"&gt;
+        &lt;div class="menu-card"&gt;...&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="col-12 col-lg-9"&gt;
+    &lt;main class="content"&gt;...&lt;/main&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <div class="callout tip">
+          <strong>Tip:</strong> You already have the sticky behavior in <code>style.css</code> via <code>.cs-sidebar</code>.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="class-layout">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-mid">Intermediate</span>
+      <h3>Layout & Display</h3>
+      <p class="muted">Display, flex, grid essentials, and gap utilities.</p>
+    </header>
+    <pre class="code"><code>/* Display */
+d-none  d-block  d-inline  d-inline-block  d-flex  d-grid
+d-lg-none  d-md-flex
+
+/* Flex */
+flex-row  flex-column  flex-wrap
+justify-content-start | center | between | evenly
+align-items-start | center | stretch
+order-0..5  order-first  order-last
+
+/* Grid essentials */
+container | container-fluid | container-lg
+row
+col
+col-6  col-md-4  col-lg-3
+g-0..5  gx-0..5  gy-0..5
+
+/* Gap */
+gap-0..5</code></pre>
+<div class="callout tip">
+  <strong>Build it:</strong> <code>d-[breakpoint]-[value]</code> -> <code>d-lg-flex</code>.
+</div>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="class-spacing">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-mid">Intermediate</span>
+      <h3>Spacing</h3>
+      <p class="muted">Margin and padding formula + examples.</p>
+    </header>
+    <pre class="code"><code>/* Margin / padding formula */
+{m|p}{side}-{0..5|auto}
+
+Sides:
+t (top) b (bottom) s (start) e (end) x (left+right) y (top+bottom)
+
+Examples:
+mt-4    mb-3
+ms-2    me-2
+mx-auto
+px-4    py-2
+pt-lg-5 px-md-4</code></pre>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="class-typography">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-mid">Intermediate</span>
+      <h3>Typography</h3>
+      <p class="muted">Alignment, weights, transforms, line-height, truncation, monospace.</p>
+    </header>
+    <pre class="code"><code>/* Alignment */
+text-start  text-center  text-end
+text-md-start
+
+/* Weight &amp; style */
+fw-light  fw-normal  fw-semibold  fw-bold
+fst-italic  fst-normal
+
+/* Transform */
+text-uppercase  text-lowercase  text-capitalize
+
+/* Line height */
+lh-1  lh-sm  lh-base  lh-lg
+
+/* Truncate */
+text-truncate
+
+/* Monospace */
+font-monospace</code></pre>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="class-colors">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-mid">Intermediate</span>
+      <h3>Colors</h3>
+      <p class="muted">Text/background colors, subtle backgrounds, and opacity helpers.</p>
+    </header>
+    <pre class="code"><code>/* Text */
+text-primary  text-success  text-danger  text-warning  text-info
+text-body  text-body-secondary  text-muted
+
+/* Background */
+bg-primary  bg-success  bg-danger  bg-dark  bg-body  bg-white
+bg-primary-subtle  bg-success-subtle  bg-danger-subtle
+
+/* Combo (auto contrast) */
+text-bg-primary  text-bg-success  text-bg-dark
+
+/* Opacity */
+bg-opacity-10  bg-opacity-25  bg-opacity-50  bg-opacity-75  bg-opacity-100</code></pre>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="class-sizing">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-mid">Intermediate</span>
+      <h3>Sizing</h3>
+      <p class="muted">Width/height helpers, viewport sizing, image helpers.</p>
+    </header>
+    <pre class="code"><code>w-25  w-50  w-75  w-100  w-auto
+h-25  h-50  h-75  h-100  h-auto
+
+vw-100  vh-100
+min-vw-100  min-vh-100
+
+img-fluid
+object-fit-cover  object-fit-contain</code></pre>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="class-borders">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-mid">Intermediate</span>
+      <h3>Borders & Effects</h3>
+      <p class="muted">Borders, rounded corners, and shadows.</p>
+    </header>
+    <pre class="code"><code>border  border-0
+border-top  border-bottom  border-start  border-end
+border-primary  border-success  border-danger
+
+rounded  rounded-0  rounded-1  rounded-2  rounded-3  rounded-4  rounded-5
+rounded-pill  rounded-circle
+
+shadow-none  shadow-sm  shadow  shadow-lg</code></pre>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="class-position">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-mid">Intermediate</span>
+      <h3>Position & Layering</h3>
+      <p class="muted">Position, offsets, translate, sticky, and z-index.</p>
+    </header>
+    <pre class="code"><code>position-static  position-relative  position-absolute  position-fixed  position-sticky
+
+top-0  top-50  top-100
+start-0  start-50  start-100
+end-0  end-50  end-100
+bottom-0  bottom-50  bottom-100
+
+translate-middle  translate-middle-x  translate-middle-y
+
+sticky-top
+
+z-n1  z-0  z-1  z-2  z-3</code></pre>
+  </div>
+</section>
+
+<section class="card p-0 mb-4" id="class-families">
+  <div class="card-body p-4">
+    <header class="card-head">
+      <span class="badge b-mid">Intermediate</span>
+      <h3>Component Class Families</h3>
+      <p class="muted">Quick lookup for common component class structures.</p>
+    </header>
+    <div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle mb-0">
+    <thead class="table-dark">
+      <tr>
+        <th>What</th>
+        <th>Class family</th>
+        <th>Examples</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Buttons</td><td><code>btn*</code></td><td><code>btn btn-primary</code>, <code>btn-outline-light</code>, <code>btn-group</code></td></tr>
+      <tr><td>Forms</td><td><code>form-*</code></td><td><code>form-control</code>, <code>form-select</code>, <code>form-check</code>, <code>input-group</code></td></tr>
+      <tr><td>Cards</td><td><code>card*</code></td><td><code>card</code>, <code>card-body</code>, <code>card-title</code></td></tr>
+      <tr><td>Alerts/Badges</td><td><code>alert*</code>, <code>badge</code></td><td><code>alert alert-warning</code>, <code>badge text-bg-info</code></td></tr>
+      <tr><td>Tables</td><td><code>table*</code></td><td><code>table-striped</code>, <code>table-hover</code></td></tr>
+      <tr><td>Navbar</td><td><code>navbar*</code></td><td><code>navbar-expand-lg</code>, <code>navbar-toggler</code></td></tr>
+      <tr><td>Accordion</td><td><code>accordion*</code></td><td><code>accordion-item</code>, <code>accordion-button</code></td></tr>
+      <tr><td>Modal/Offcanvas</td><td><code>modal*</code>, <code>offcanvas*</code></td><td><code>modal-dialog</code>, <code>offcanvas-start</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout tip mt-3">
+  <strong>Rule of thumb:</strong> Components usually need structure classes (<code>card-body</code>) and sometimes JS (modal/offcanvas).
+</div>
+  </div>
+</section><footer class="page-footer">
+  <p class="muted">Practice: recreate a landing page using only Bootstrap utilities + components (navbar, cards, modal).</p>
+</footer>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      // Sidebar search (filters sidebar links)
+      (function () {
+        const input = document.getElementById("navSearch");
+        const list = document.querySelectorAll("#sideNav .list-group-item");
+        if (!input || !list.length) return;
+
+        input.addEventListener("input", function () {
+          const q = this.value.trim().toLowerCase();
+          list.forEach((a) => {
+            const text = (a.textContent || "").toLowerCase();
+            const href = (a.getAttribute("href") || "").toLowerCase();
+            const show = !q || text.includes(q) || href.includes(q);
+            a.classList.toggle("d-none", !show);
+          });
+        });
+      })();
+
+      // Add "Copy" buttons to code blocks
+      (function () {
+        const blocks = document.querySelectorAll("pre.code");
+        if (!blocks.length) return;
+
+        blocks.forEach((pre) => {
+          const existing = pre.querySelector("button[data-copy]");
+          if (existing) return;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.copy = "true";
+          btn.className = "btn btn-sm btn-outline-secondary float-end mb-2";
+          btn.textContent = "Copy";
+
+          btn.addEventListener("click", async () => {
+            const code = pre.querySelector("code");
+            if (!code) return;
+
+            try {
+              await navigator.clipboard.writeText(code.textContent);
+              btn.textContent = "Copied!";
+              setTimeout(() => (btn.textContent = "Copy"), 900);
+            } catch (e) {
+              try {
+                const range = document.createRange();
+                range.selectNodeContents(code);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+                document.execCommand("copy");
+                sel.removeAllRanges();
+                btn.textContent = "Copied!";
+              } catch (_) {
+                btn.textContent = "Copy failed";
+              }
+              setTimeout(() => (btn.textContent = "Copy"), 900);
+            }
+          });
+
+          pre.insertBefore(btn, pre.firstChild);
+        });
+      })();
+    </script>
+  </body>
+</html>

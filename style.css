@@ -1,0 +1,533 @@
+/* ==========================================================================
+   Cheat Sheets (HTML / CSS / JavaScript) — Shared Styles (Bootstrap 5 friendly)
+   --------------------------------------------------------------------------
+   HOW TO USE:
+   1) Load Bootstrap first, then this file (so these overrides win):
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link href="styles.css" rel="stylesheet">
+
+   2) Optional theme per page:
+      <html lang="en" data-bs-theme="light">  (HTML/CSS pages)
+      <html lang="en" data-bs-theme="dark">   (JavaScript page)
+
+   Notes:
+   - This keeps backward-compatibility with your current class names (.topbar, .layout, .menu-card, etc.)
+   - It also plays nicely with Bootstrap components (navbar, nav-pills, cards, accordion, etc.)
+   ========================================================================== */
+
+/* ---- Reset / base ------------------------------------------------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+
+:focus-visible{
+  outline: 3px solid rgba(13, 110, 253, .55);
+  outline-offset: 3px;
+}
+
+/* ---- Design tokens (map to Bootstrap variables) ------------------------- */
+/* Default (light) — aligned with your existing warm/bright theme */
+:root{
+  --cs-max: 1200px;
+  --cs-radius: 1.1rem;
+
+  /* spacing */
+  --cs-1: .5rem;
+  --cs-2: 1rem;
+  --cs-3: 1.5rem;
+  --cs-4: 2rem;
+
+  /* code */
+  --cs-code-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --cs-code-size: .95rem;
+
+  /* subtle effects */
+  --cs-shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+  --cs-shadow-strong: 0 18px 60px rgba(0,0,0,0.18);
+
+  /* gradients */
+  --cs-bg-gradient:
+      radial-gradient(1000px 600px at 10% 0%, rgba(13, 202, 240, .18) 0%, transparent 55%),
+      radial-gradient(900px 500px at 100% 10%, rgba(253, 126, 20, .18) 0%, transparent 55%);
+}
+
+/* Light theme (Bootstrap) */
+[data-bs-theme="light"]{
+  /* these are our own tokens; Bootstrap variables remain untouched */
+  --cs-bg: #fff7ed;                /* warm light */
+  --cs-surface: #ffffff;
+  --cs-surface-2: #f0f9ff;         /* soft blue */
+  --cs-text: #0f172a;
+  --cs-muted: #475569;
+  --cs-border: #e2e8f0;
+
+  --cs-brand: #0d6efd;             /* bootstrap primary */
+  --cs-success: #198754;           /* bootstrap success */
+  --cs-accent: #fd7e14;            /* bootstrap orange-ish */
+}
+
+/* Dark theme (Bootstrap) — aligned with your existing JS cheat sheet look */
+[data-bs-theme="dark"]{
+  --cs-bg: #07040f;
+  --cs-surface: rgba(255,255,255,0.06);
+  --cs-surface-2: rgba(255,255,255,0.09);
+  --cs-text: #f4f1ff;
+  --cs-muted: rgba(244,241,255,0.72);
+  --cs-border: rgba(244,241,255,0.14);
+
+  --cs-brand: #a855f7;
+  --cs-success: #22c55e;
+  --cs-accent: #22d3ee;
+
+  --cs-bg-gradient:
+      radial-gradient(900px 600px at 15% 0%, rgba(168,85,247,0.22), transparent 60%),
+      radial-gradient(700px 500px at 90% 10%, rgba(236,72,153,0.18), transparent 60%),
+      radial-gradient(1000px 700px at 40% 100%, rgba(34,211,238,0.10), transparent 65%);
+}
+
+/* ---- Global typography -------------------------------------------------- */
+body{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--cs-text);
+  background: var(--cs-bg-gradient), var(--cs-bg);
+}
+
+/* Keep headings tight (Bootstrap already has its own spacing) */
+h1,h2,h3,h4,p{ margin: 0; }
+
+a{ color: inherit; text-decoration: none; }
+a:hover{ text-decoration: underline; }
+
+/* ---- Shared layout helpers --------------------------------------------- */
+.wrap{
+  /* Back-compat: acts like a custom container */
+  width: min(var(--cs-max), 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* In case you switch to Bootstrap `.container`, keep similar max */
+.container.cs-container{
+  max-width: var(--cs-max);
+}
+
+/* Prevent anchor targets from hiding behind sticky header */
+[id]{ scroll-margin-top: 96px; }
+
+/* ---- Skip link ---------------------------------------------------------- */
+.skip-link{
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--cs-brand);
+  color: #fff;
+  padding: var(--cs-2);
+  border-radius: var(--cs-radius);
+  z-index: 1000;
+}
+.skip-link:focus{
+  left: var(--cs-2);
+  top: var(--cs-2);
+}
+
+/* ---- Top bar / header --------------------------------------------------- */
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 1030; /* similar to Bootstrap navbar */
+  border-bottom: 1px solid var(--cs-border);
+  background: rgba(255,255,255,.75);
+  backdrop-filter: blur(12px);
+}
+[data-bs-theme="dark"] .topbar{
+  background: rgba(7,4,15,0.6);
+}
+
+.topbar-inner{
+  display: flex;
+  gap: var(--cs-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--cs-3) 0;
+  flex-wrap: wrap;
+}
+
+.brand{
+  display: flex;
+  gap: var(--cs-2);
+  align-items: center;
+}
+
+.logo{
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-weight: 900;
+  border: 1px solid var(--cs-border);
+  box-shadow: var(--cs-shadow);
+  background: linear-gradient(135deg, rgba(13,110,253,.15), rgba(253,126,20,.18));
+}
+[data-bs-theme="dark"] .logo{
+  border-color: rgba(255,255,255,.18);
+  box-shadow: 0 16px 40px rgba(168,85,247,0.18);
+  background: linear-gradient(135deg, rgba(168,85,247,0.9), rgba(236,72,153,0.65));
+}
+
+.brand-title{ font-size: clamp(1.15rem, 2.2vw, 1.6rem); }
+.brand-subtitle{ color: var(--cs-muted); font-size: .95rem; margin-top: .2rem; }
+
+/* ---- Tabs (works with your current .tabs/.tab and also bootstrap nav-links) */
+.tabs{
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Back-compat pills */
+.tab,
+.tab-is-active{
+  display: inline-flex;
+  align-items: center;
+  padding: .55rem .9rem;
+  border-radius: 999px;
+  border: 1px solid var(--cs-border);
+  background: color-mix(in srgb, var(--cs-surface) 92%, transparent);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+.tab:hover{
+  transform: translateY(-1px);
+  box-shadow: var(--cs-shadow);
+  border-color: color-mix(in srgb, var(--cs-brand) 40%, var(--cs-border));
+}
+.tab.is-active,
+.tab-is-active{
+  border-color: color-mix(in srgb, var(--cs-brand) 45%, var(--cs-border));
+  background: color-mix(in srgb, var(--cs-brand) 16%, var(--cs-surface));
+  text-decoration: none;
+}
+
+/* If you switch to Bootstrap nav pills */
+.nav.cs-tabs .nav-link{
+  border-radius: 999px;
+  border: 1px solid var(--cs-border);
+  padding: .55rem .9rem;
+}
+.nav.cs-tabs .nav-link:hover{
+  border-color: color-mix(in srgb, var(--cs-brand) 45%, var(--cs-border));
+}
+.nav.cs-tabs .nav-link.active{
+  background: color-mix(in srgb, var(--cs-brand) 16%, var(--cs-surface));
+  border-color: color-mix(in srgb, var(--cs-brand) 45%, var(--cs-border));
+}
+
+/* ---- Page layout (sidebar + content) ----------------------------------- */
+.layout{
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: var(--cs-4);
+  padding: var(--cs-4) 0;
+}
+
+@media (max-width: 920px){
+  .layout{ grid-template-columns: 1fr; }
+  .menu{ position: static; }
+}
+
+/* Sidebar */
+.menu{
+  position: sticky;
+  top: 92px;
+  align-self: start;
+}
+
+.menu-card{
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius);
+  box-shadow: var(--cs-shadow);
+  padding: var(--cs-3);
+}
+[data-bs-theme="dark"] .menu-card{
+  background: rgba(255,255,255,0.05);
+  box-shadow: var(--cs-shadow-strong);
+}
+
+.menu-title{ font-size: 1.05rem; }
+.menu-hint{ color: var(--cs-muted); margin-top: .35rem; font-size: .95rem; }
+
+.menu-group{
+  margin-top: var(--cs-3);
+  border-top: 1px dashed color-mix(in srgb, var(--cs-border) 70%, transparent);
+  padding-top: var(--cs-2);
+}
+.menu-group summary{
+  cursor: pointer;
+  font-weight: 800;
+  color: color-mix(in srgb, var(--cs-brand) 92%, var(--cs-text));
+  list-style: none;
+}
+.menu-group summary::-webkit-details-marker{ display: none; }
+.menu-group summary::before{
+  content: "▸";
+  display: inline-block;
+  margin-right: .5rem;
+  transform: translateY(-1px);
+  opacity: .85;
+}
+.menu-group[open] summary::before{ content: "▾"; }
+
+.menu-group ul{
+  margin: .65rem 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: .35rem;
+}
+
+.menu-note{
+  margin-top: var(--cs-3);
+  padding-top: var(--cs-3);
+  border-top: 1px solid var(--cs-border);
+  color: var(--cs-muted);
+}
+
+/* ---- Main content ------------------------------------------------------- */
+.content{
+  display: grid;
+  gap: var(--cs-3);
+}
+
+.hero{
+  display: flex;
+  gap: var(--cs-3);
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  padding: var(--cs-3);
+  border-radius: var(--cs-radius);
+  border: 1px solid var(--cs-border);
+  background:
+    radial-gradient(700px 400px at 10% 0%, color-mix(in srgb, var(--cs-brand) 18%, transparent), transparent 60%),
+    radial-gradient(600px 360px at 100% 0%, color-mix(in srgb, var(--cs-accent) 16%, transparent), transparent 60%),
+    color-mix(in srgb, var(--cs-surface) 92%, transparent);
+  box-shadow: var(--cs-shadow);
+}
+
+.hero-title{ font-size: clamp(1.35rem, 2.8vw, 2rem); }
+.hero-text{ color: var(--cs-muted); max-width: 75ch; margin-top: .35rem; }
+.hero-badges{ display: flex; gap: .5rem; }
+
+/* Your badges (back-compat) */
+.badge{
+  display: inline-flex;
+  align-items: center;
+  padding: .25rem .65rem;
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 800;
+  border: 1px solid var(--cs-border);
+  background: color-mix(in srgb, var(--cs-surface) 92%, transparent);
+}
+.badge-basic{ background: color-mix(in srgb, var(--cs-success) 18%, var(--cs-surface)); border-color: color-mix(in srgb, var(--cs-success) 35%, var(--cs-border)); }
+.badge-adv{ background: color-mix(in srgb, var(--cs-brand) 16%, var(--cs-surface)); border-color: color-mix(in srgb, var(--cs-brand) 35%, var(--cs-border)); }
+.badge-tip{ background: color-mix(in srgb, var(--cs-accent) 18%, var(--cs-surface)); border-color: color-mix(in srgb, var(--cs-accent) 35%, var(--cs-border)); }
+
+/* JS page badge names (b-basic/b-mid/b-adv) */
+.b-basic{ border-color: color-mix(in srgb, var(--cs-accent) 45%, var(--cs-border)); background: color-mix(in srgb, var(--cs-accent) 14%, var(--cs-surface)); }
+.b-mid{ border-color: color-mix(in srgb, var(--cs-brand) 45%, var(--cs-border)); background: color-mix(in srgb, var(--cs-brand) 14%, var(--cs-surface)); }
+.b-adv{ border-color: color-mix(in srgb, #ec4899 45%, var(--cs-border)); background: color-mix(in srgb, #ec4899 12%, var(--cs-surface)); }
+
+/* ---- Cards -------------------------------------------------------------- */
+.card{
+  background: var(--cs-surface);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius);
+  box-shadow: var(--cs-shadow);
+  padding: var(--cs-3);
+}
+[data-bs-theme="dark"] .card{
+  background: rgba(255,255,255,0.05);
+  box-shadow: var(--cs-shadow-strong);
+}
+
+.card-head{
+  display: grid;
+  gap: .35rem;
+  margin-bottom: var(--cs-2);
+}
+
+.muted{ color: var(--cs-muted); }
+
+.bullets{
+  margin-top: var(--cs-2);
+  padding-left: 1.2rem;
+  display: grid;
+  gap: .35rem;
+}
+
+/* ---- Code blocks -------------------------------------------------------- */
+.code{
+  margin-top: var(--cs-2);
+  padding: var(--cs-2);
+  border-radius: calc(var(--cs-radius) - .35rem);
+  border: 1px solid color-mix(in srgb, var(--cs-border) 80%, transparent);
+  background: var(--cs-surface-2);
+  overflow: auto;
+}
+[data-bs-theme="dark"] .code{
+  background: rgba(0,0,0,0.35);
+  border-color: rgba(244,241,255,0.16);
+}
+
+code{
+  font-family: var(--cs-code-font);
+  font-size: var(--cs-code-size);
+  /* don't force code color globally; let theme decide */
+}
+
+pre code{
+  white-space: pre;
+}
+
+/* ---- Grids / mini blocks ------------------------------------------------ */
+.grid2{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--cs-3);
+}
+@media (max-width: 800px){
+  .grid2{ grid-template-columns: 1fr; }
+}
+.mini{
+  background: color-mix(in srgb, var(--cs-surface) 95%, transparent);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius);
+  padding: var(--cs-2);
+}
+[data-bs-theme="dark"] .mini{
+  background: rgba(255,255,255,0.04);
+}
+
+/* ---- Callouts ----------------------------------------------------------- */
+.callout{
+  margin-top: var(--cs-2);
+  padding: var(--cs-2);
+  border-radius: var(--cs-radius);
+  border: 1px solid var(--cs-border);
+  background: color-mix(in srgb, var(--cs-surface) 94%, transparent);
+}
+.callout.tip{
+  border-color: color-mix(in srgb, var(--cs-brand) 30%, var(--cs-border));
+  background: color-mix(in srgb, var(--cs-brand) 10%, var(--cs-surface));
+}
+.callout.warn{
+  border-color: color-mix(in srgb, var(--cs-accent) 30%, var(--cs-border));
+  background: color-mix(in srgb, var(--cs-accent) 12%, var(--cs-surface));
+}
+
+/* ---- Tag tables (HTML cheat sheet) ------------------------------------- */
+.tag-group{
+  margin-top: var(--cs-3);
+  padding-top: var(--cs-3);
+  border-top: 1px dashed color-mix(in srgb, var(--cs-border) 70%, transparent);
+}
+
+.tag-table{
+  margin-top: var(--cs-2);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius);
+  overflow: hidden;
+  background: var(--cs-surface);
+}
+
+.tag-row{
+  display: grid;
+  grid-template-columns: 200px 1.4fr 1fr;
+  gap: var(--cs-2);
+  padding: .9rem 1rem;
+  border-top: 1px solid var(--cs-border);
+}
+.tag-row:first-child{ border-top: 0; }
+
+.tag-head{
+  background: color-mix(in srgb, var(--cs-surface-2) 95%, transparent);
+  font-weight: 800;
+}
+
+.tag-row code{
+  background: color-mix(in srgb, var(--cs-brand) 10%, var(--cs-surface));
+  padding: .15rem .35rem;
+  border-radius: .5rem;
+  border: 1px solid color-mix(in srgb, var(--cs-brand) 18%, transparent);
+}
+
+/* Responsive tag-table */
+@media (max-width: 900px){
+  .tag-row{ grid-template-columns: 1fr; }
+  .tag-head{ display: none; }
+  .tag-row > div:nth-child(1)::before{
+    content: "Tag: ";
+    font-weight: 800;
+    color: var(--cs-muted);
+  }
+  .tag-row > div:nth-child(2)::before{
+    content: "Meaning: ";
+    font-weight: 800;
+    color: var(--cs-muted);
+  }
+  .tag-row > div:nth-child(3)::before{
+    content: "Use: ";
+    font-weight: 800;
+    color: var(--cs-muted);
+  }
+}
+
+/* ---- Footer ------------------------------------------------------------- */
+.page-footer{
+  text-align: center;
+  padding: var(--cs-3);
+  color: var(--cs-muted);
+}
+
+/* ---- Small quality-of-life --------------------------------------------- */
+/* Make <details> feel a bit more “Bootstrap-y” */
+details.menu-group > summary{
+  padding: .25rem 0;
+}
+details.menu-group[open] > summary{
+  margin-bottom: .35rem;
+}
+
+/* Optional helper: make long code wrap when printing */
+@media print{
+  body{
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .topbar, .menu{ position: static !important; }
+  .layout{ grid-template-columns: 1fr !important; }
+  .code{ white-space: pre-wrap; word-break: break-word; }
+  a{ text-decoration: underline; }
+}
+
+
+/* ---- Sticky sidebar (Bootstrap offcanvas on mobile, sticky on desktop) --- */
+@media (min-width: 992px){
+  .cs-sidebar{
+    position: sticky;
+    top: 92px;
+    height: calc(100vh - 92px);
+    align-self: start;
+  }
+  .cs-sidebar .offcanvas-body{
+    min-height: 0;
+    max-height: calc(100vh - 92px);
+    overflow-y: auto;
+    padding-right: .25rem;
+  }
+}

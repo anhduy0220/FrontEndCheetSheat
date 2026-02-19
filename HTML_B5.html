@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+
+<html data-bs-theme="light" lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Cheat Sheets | HTML</title>
+    <meta content="A bright, visual HTML cheat sheet with Basic and Advanced topics." name="description"/>
+    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+    <link href="style.css" rel="stylesheet"/>
+  </head>
+  <body>
+    <div id="top"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav class="navbar navbar-expand-lg topbar">
+      <div class="container cs-container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="HTML.html">
+          <span aria-hidden="true" class="logo">⌁</span>
+            <span class="d-none d-sm-inline">
+            <span class="fw-bold">Cheat Sheets</span>
+            <span class="d-block small text-body-secondary">Quick reference for real-world front-end work</span>
+          </span>
+        </a>
+        
+        <div class="d-flex align-items-center gap-2">
+          <div class="d-lg-none">
+            <button aria-controls="sidebar" class="btn btn-outline-primary btn-sm" data-bs-target="#sidebar"
+              data-bs-toggle="offcanvas" type="button">Menu</button>
+          </div>
+          <button aria-controls="topNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#topNav" data-bs-toggle="collapse" type="button">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+        <div class="collapse navbar-collapse" id="topNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 nav nav-pills cs-tabs">
+            <li class="nav-item"><a aria-current="page" class="nav-link active" href="HTML_B5.html">HTML</a></li>
+            <li class="nav-item"><a class="nav-link" href="CSS_B5.html">CSS</a></li>
+            <li class="nav-item"><a class="nav-link" href="JavaScript_B5.html">JavaScript</a></li>
+            <li class="nav-item"><a class="nav-link" href="Bootstrap_B5.html">Bootstrap 5</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container cs-container py-4" id="html">
+      <div class="row g-4">
+        <div class="col-12 col-lg-3">
+          <div aria-labelledby="sidebarLabel" class="offcanvas-lg offcanvas-start cs-sidebar" id="sidebar" tabindex="-1">
+            <div class="offcanvas-header d-lg-none">
+              <h5 class="offcanvas-title" id="sidebarLabel">HTML Menu</h5>
+              <button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" type="button"></button>
+            </div>
+            <div class="offcanvas-body p-0">
+              <div class="menu-card">
+                <h2 class="menu-title">HTML Menu</h2>
+                <p class="menu-hint">Search or expand groups, then jump to sections.</p>
+                <div class="mt-3">
+                  <label for="navSearch" class="form-label small text-body-secondary mb-1">Quick search</label>
+                  <input id="navSearch" class="form-control form-control-sm" type="search" placeholder="Type to filter menu…" />
+                </div>
+                <div class="accordion accordion-flush mt-3" id="sideNav">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header" id="heading1">
+                      <button aria-controls="collapse1" aria-expanded="true" class="accordion-button" data-bs-target="#collapse1" data-bs-toggle="collapse" type="button">Basic</button>
+                    </h2>
+                    <div aria-labelledby="heading1" class="accordion-collapse collapse show" data-bs-parent="#sideNav" id="collapse1">
+                      <div class="accordion-body p-0">
+                        <div class="list-group list-group-flush">
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-boilerplate">Boilerplate</a>
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-text">Text &amp; headings</a>
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-lists">Lists</a>
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-links">Links</a>
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-media">Images &amp; media</a>
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-structure">Semantic structure</a>
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-forms">Forms</a>
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-tables">Tables</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header" id="heading2">
+                      <button aria-controls="collapse2" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse2" data-bs-toggle="collapse" type="button">Advanced</button>
+                    </h2>
+                    <div aria-labelledby="heading2" class="accordion-collapse collapse" data-bs-parent="#sideNav" id="collapse2">
+                      <div class="accordion-body p-0"><div class="list-group list-group-flush">
+                        <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-a11y">Accessibility patterns</a>
+                        <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-seo">SEO &amp; meta</a>
+                        <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-responsive-images">Responsive images</a>
+                        <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-details">Details &amp; summary</a>
+                        <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-dialog">Dialog</a>
+                        <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-template">Template</a>
+                        <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-data">Data attributes</a>
+                      </div>
+                    </div>
+                  </div>
+                  </div>
+                  <div class="accordion-item">
+                    <h2 class="accordion-header" id="heading3">
+                      <button aria-controls="collapse3" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse3" data-bs-toggle="collapse" type="button">All HTML Tags</button>
+                    </h2>
+                    <div aria-labelledby="heading3" class="accordion-collapse collapse" data-bs-parent="#sideNav" id="collapse3">
+                      <div class="accordion-body p-0">
+                        <div class="list-group list-group-flush">
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#tags-document">Document metadata</a>
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#tags-sectioning">Sectioning &amp; structure</a>
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#tags-text">Text content</a>
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#tags-inline">Inline text semantics</a>
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#tags-forms">Forms</a>
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#tags-media">Media &amp; embedded</a>
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#tags-tables">Tables</a>
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#tags-interactive">Interactive</a>
+                          <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#tags-scripting">Scripting &amp; templates</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="alert alert-info mt-3 mb-0 small" role="note">
+                  <strong>Rule:</strong> Use semantic HTML first. Add classes for styling, not meaning.
+                </div>
+                <div class="d-grid gap-2 mt-3">
+                  <button class="btn btn-outline-secondary btn-sm" onclick="window.print()" type="button">Print / Save as PDF</button>
+                  <a class="btn btn-outline-primary btn-sm" href="#top">Back to top</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-9">
+          <main class="position-relative content" data-bs-smooth-scroll="true" data-bs-spy="scroll" data-bs-target="#sideNav" id="main" tabindex="0">
+            <section class="hero mb-4 p-0">
+              <div class="p-4 p-lg-5">
+                <div>
+                  <h2 class="hero-title">HTML Cheat Sheet</h2>
+                  <p class="hero-text">
+                              This page is designed for fast scanning: each section includes
+                              “what it is”, “when to use it”, and a small example.
+                            </p>
+                </div>
+                <div aria-label="Legend" class="hero-badges">
+                  <span class="badge badge-basic">Basic</span>
+                  <span class="badge badge-adv">Advanced</span>
+                  <span class="badge badge-tip">Tip</span>
+                </div>
+              </div>
+            </section>
+
+          <!-- BASIC -->
+            <!--Boilerplate-->
+            <section class="card p-0 mb-4" data-level="basic" id="basic-boilerplate">
+              <div class="card-body p-4">
+                <header class="card-head">
+                  <span class="badge badge-basic">Basic</span>
+                  <h3>Boilerplate</h3>
+                  <p class="muted">Must-have head tags for modern pages.</p>
+                </header>
+                <pre class="code">
+          <code>&lt;!doctype html&gt;
+          &lt;html lang="en"&gt;
+            &lt;head&gt;
+              &lt;meta charset="utf-8"&gt;
+              &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+              &lt;title&gt;Page Title&lt;/title&gt;
+              &lt;meta name="description" content="One-sentence summary for SEO."&gt;
+            &lt;/head&gt;
+            &lt;body&gt;...&lt;/body&gt;
+          &lt;/html&gt;</code></pre>
+                <ul class="bullets">
+                  <li><code>lang</code> improves accessibility + translation.</li>
+                  <li><code>viewport</code> makes mobile responsive.</li>
+                  <li><code>description</code> helps search results.</li>
+                  <li>Add a <code>&lt;link rel="icon"&gt;</code> favicon and <code>&lt;meta name="theme-color"&gt;</code> for a polished mobile experience.</li>
+                  <li>Prefer scripts with <code>defer</code> (or place JS before <code>&lt;/body&gt;</code>) to avoid blocking the page render.</li>
+                </ul>
+              </div>
+            </section>
+            <!--Text & headings-->
+            <section class="card p-0 mb-4" data-level="basic" id="basic-text">
+              <div class="card-body p-4">
+                <header class="card-head">
+                  <span class="badge badge-basic">Basic</span>
+                  <h3>Text &amp; headings</h3>
+                  <p class="muted">Headings should follow a logical hierarchy.</p>
+                </header>
+            <pre class="code">
+          <code>&lt;h1&gt;Page or Article Title&lt;/h1&gt;
+          &lt;h2&gt;Section heading&lt;/h2&gt;
+          &lt;h3&gt;Sub-section heading&lt;/h3&gt;
+
+          &lt;p&gt;A paragraph of text...&lt;/p&gt;</code></pre>
+                <div class="callout tip">
+                  <strong>Tip:</strong> Don’t jump from <code>h1</code> to <code>h4</code>.
+                        Use headings to reflect structure.
+                </div>
+              </div>
+            </section>
+            <!--Lists-->
+            <section class="card p-0 mb-4" data-level="basic" id="basic-lists">
+              <div class="card-body p-4">
+                <header class="card-head">
+                  <span class="badge badge-basic">Basic</span>
+                  <h3>Lists</h3>
+                  <p class="muted">&lt;ul&gt; and &lt;ol&gt; must contain &lt;li&gt;.</p>
+                </header>
+            <pre class="code">
+            <code>&lt;ul&gt;
+              &lt;li&gt;Item A&lt;/li&gt;
+              &lt;li&gt;Item B&lt;/li&gt;
+            &lt;/ul&gt;
+
+            &lt;ol&gt;
+              &lt;li&gt;Step 1&lt;/li&gt;
+              &lt;li&gt;Step 2&lt;/li&gt;
+            &lt;/ol&gt;</code></pre>
+                <div class="callout warn">
+                  <strong>Common mistake:</strong> Don’t put <code>&lt;div&gt;</code> inside <code>&lt;ul&gt;</code>.
+                  </div>
+              </div>
+            </section>
+            <!--Links-->
+            <section class="card p-0 mb-4" data-level="basic" id="basic-links">
+              <div class="card-body p-4">
+                <header class="card-head">
+                  <span class="badge badge-basic">Basic</span>
+                  <h3>Links</h3>
+                  <p class="muted">Use descriptive link text. Secure external links.</p>
+                </header>
+              <pre class="code">
+            <code>&lt;a href="/pricing"&gt;View pricing&lt;/a&gt;
+
+            &lt;a href="https://example.com" target="_blank" rel="noopener noreferrer"&gt;
+              Read the docs
+            &lt;/a&gt;</code></pre>
+                <ul class="bullets">
+                  <li>Use <code>rel="noopener noreferrer"</code> with <code>target="_blank"</code>.</li>
+                  <li>Link text should describe destination/action.</li>
+                  <li>If a link is only an icon, add an accessible name (e.g. <code>aria-label</code> or visible text).</li>
+                </ul>
+              </div>
+            </section>
+            <!--Images & media-->
+            <section class="card p-0 mb-4" data-level="basic" id="basic-media">
+              <div class="card-body p-4">
+                <header class="card-head">
+                  <span class="badge badge-basic">Basic</span>
+                  <h3>Images &amp; media</h3>
+                  <p class="muted">Always use meaningful <code>alt</code> (or empty for decorative).</p>
+                </header>
+            <pre class="code">
+            <code>&lt;img src="team.jpg" alt="Team planning around a laptop" loading="lazy"&gt;
+
+            &lt;figure&gt;
+              &lt;img src="chart.png" alt="Sales chart rising from Jan to Mar"&gt;
+              &lt;figcaption&gt;Q1 sales trend&lt;/figcaption&gt;
+            &lt;/figure&gt;</code></pre>
+                <div class="callout tip">
+                  <strong>Tip:</strong> Use <code>loading="lazy"</code> for below-the-fold images.
+                </div>
+              </div>
+            </section>
+            <!--Semantic structure-->
+            <section class="card p-0 mb-4" data-level="basic" id="basic-structure">
+              <div class="card-body p-4">
+                <header class="card-head">
+                  <span class="badge badge-basic">Basic</span>
+                  <h3>Semantic structure</h3>
+                  <p class="muted">Use landmarks: header, nav, main, article, aside, footer.</p>
+                </header>
+                <pre class="code">
+                <code>&lt;header&gt;
+                  &lt;nav aria-label="Primary"&gt;...&lt;/nav&gt;
+                &lt;/header&gt;
+
+                &lt;main&gt;
+                  &lt;article&gt;...&lt;/article&gt;
+                  &lt;aside&gt;Related&lt;/aside&gt;
+                &lt;/main&gt;
+
+                &lt;footer&gt;...&lt;/footer&gt;</code></pre>
+                <ul class="bullets">
+                  <li><code>&lt;nav&gt;</code> is for navigation links.</li>
+                  <li><code>&lt;article&gt;</code> is self-contained content (post/comment/card).</li>
+                  <li>Use <code>&lt;main&gt;</code> once per page. If you use <code>&lt;section&gt;</code>, give it a heading for better accessibility.</li>
+                </ul>
+              </div>
+            </section>
+            <!--Forms-->
+            <section class="card p-0 mb-4" data-level="basic" id="basic-forms">
+              <div class="card-body p-4">
+                <header class="card-head">
+                  <span class="badge badge-basic">Basic</span>
+                  <h3>Forms</h3>
+                  <p class="muted">Labels + correct input types + autocomplete.</p>
+                </header>
+                <pre class="code">
+                <code>&lt;form&gt;
+                  &lt;label for="email"&gt;Email&lt;/label&gt;
+                  &lt;input id="email" name="email" type="email" autocomplete="email" required&gt;
+
+                  &lt;label for="msg"&gt;Message&lt;/label&gt;
+                  &lt;textarea id="msg" name="message" required&gt;&lt;/textarea&gt;
+
+                  &lt;button type="submit"&gt;Send&lt;/button&gt;
+                &lt;/form&gt;</code></pre>
+                <div class="callout tip">
+                  <strong>Tip:</strong> Autocomplete helps users and can reduce errors.
+                </div>
+                <ul class="bullets">
+                  <li><strong>Always include</strong> a <code>name</code> attribute — it’s what gets submitted.</li>
+                  <li>Use <code>&lt;button type="submit"&gt;</code> for submitting forms. Use <code>type="button"</code> for non-submit buttons inside forms.</li>
+                  <li>Use <code>autocomplete</code> where possible (e.g. <code>name</code>, <code>email</code>, <code>tel</code>) to speed up input and reduce mistakes.</li>
+                </ul>
+              </div>
+            </section>
+            <!--Tables-->
+            <section class="card p-0 mb-4" data-level="basic" id="basic-tables">
+              <div class="card-body p-4">
+                <header class="card-head">
+                  <span class="badge badge-basic">Basic</span>
+                  <h3>Tables</h3>
+                  <p class="muted">Tables are for data (not layout).</p>
+                </header>
+                <pre class="code">
+              <code>&lt;table&gt;
+                &lt;caption&gt;Monthly sales&lt;/caption&gt;
+                &lt;thead&gt;
+                  &lt;tr&gt;
+                    &lt;th scope="col"&gt;Month&lt;/th&gt;
+                    &lt;th scope="col"&gt;Sales&lt;/th&gt;
+                  &lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                  &lt;tr&gt;
+                    &lt;th scope="row"&gt;Jan&lt;/th&gt;
+                    &lt;td&gt;$5,000&lt;/td&gt;
+                  &lt;/tr&gt;
+                &lt;/tbody&gt;
+              &lt;/table&gt;</code></pre>
+              </div>
+            </section>
+
+          <!-- ADVANCED -->
+            <!--Accessibility patterns-->
+            <section class="card p-0 mb-4" data-level="advanced" id="adv-a11y">
+              <div class="card-body p-4">
+                <header class="card-head">
+                  <span class="badge badge-adv">Advanced</span>
+                  <h3>Accessibility patterns</h3>
+                  <p class="muted">Small HTML choices that massively improve UX.</p>
+                </header>
+                <div class="grid2">
+                  <div class="mini">
+                    <h4>Skip link</h4>
+                    <pre class="code"><code>&lt;a href="#main"&gt;Skip to content&lt;/a&gt;
+                    &lt;main id="main" tabindex="-1"&gt;...&lt;/main&gt;</code></pre>
+                    <p class="muted">Skip links help keyboard and screen reader users.</p>
+                  </div>
+                  <div class="mini">
+                    <h4>aria-current</h4>
+                    <pre class="code"><code>&lt;a href="/home" aria-current="page"&gt;Home&lt;/a&gt;</code></pre>
+                    <p class="muted">Only mark one item as current.</p>
+                  </div>
+                </div>
+                <div class="mini">
+                  <h4>Hints vs labels</h4>
+                  <pre class="code"><code>&lt;p id="help"&gt;We’ll never share your email.&lt;/p&gt;
+                  &lt;input aria-describedby="help"&gt;</code></pre>
+                  <p class="muted"><code>aria-describedby</code> connects hint text to a control.</p>
+                </div>
+              </div>
+            </section>
+            <!--SEO & meta-->
+            <section class="card p-0 mb-4" data-level="advanced" id="adv-seo">
+              <div class="card-body p-4">
+                <header class="card-head">
+                  <span class="badge badge-adv">Advanced</span>
+                  <h3>SEO &amp; meta</h3>
+                  <p class="muted">Control previews and avoid duplicate URL issues.</p>
+                </header>
+              <pre class="code">
+            <code>&lt;meta name="robots" content="index, follow"&gt;
+            &lt;link rel="canonical" href="https://example.com/page"&gt;
+
+            &lt;meta property="og:title" content="Page Title"&gt;
+            &lt;meta property="og:description" content="Share preview description"&gt;
+            &lt;meta property="og:image" content="https://example.com/preview.jpg"&gt;</code></pre>
+
+                <div class="callout tip">
+                  <strong>Open Graph (social sharing)</strong>
+                  <pre class="code mb-0"><code>&lt;meta property="og:title" content="Page title"&gt;
+                  &lt;meta property="og:description" content="Short summary"&gt;
+                  &lt;meta property="og:image" content="https://example.com/preview.jpg"&gt;
+                  &lt;meta property="og:url" content="https://example.com/page"&gt;</code></pre>
+                </div>
+              </div>
+            </section>
+            <!--Responsive images-->
+            <section class="card p-0 mb-4" data-level="advanced" id="adv-responsive-images">
+              <div class="card-body p-4">
+                <header class="card-head">
+                  <span class="badge badge-adv">Advanced</span>
+                  <h3>Responsive images</h3>
+                  <p class="muted">Serve different images for different screens.</p>
+                </header>
+                <pre class="code">
+                <code>&lt;picture&gt;
+                  &lt;source media="(min-width: 768px)" srcset="hero-lg.jpg"&gt;
+                  &lt;img src="hero-sm.jpg" alt="Hero banner"&gt;
+                &lt;/picture&gt;</code></pre>
+              </div>
+            </section>
+            <!--Details & summary-->
+            <section class="card p-0 mb-4" data-level="advanced" id="adv-details">
+              <div class="card-body p-4">
+                <header class="card-head">
+                  <span class="badge badge-adv">Advanced</span>
+                  <h3>&lt;details&gt; / &lt;summary&gt;</h3>
+                  <p class="muted">Native disclosure widget, great for FAQs.</p>
+                </header>
+                <pre class="code">
+                <code>&lt;details&gt;
+                  &lt;summary&gt;Show answer&lt;/summary&gt;
+                  &lt;p&gt;Hidden content…&lt;/p&gt;
+                &lt;/details&gt;</code></pre>
+              </div>
+            </section>
+            <!--Dialog-->
+            <section class="card p-0 mb-4" data-level="advanced" id="adv-dialog">
+              <div class="card-body p-4">
+                <header class="card-head">
+                  <span class="badge badge-adv">Advanced</span>
+                  <h3>&lt;dialog&gt;</h3>
+                  <p class="muted">Native modal dialog element (pair with JS).</p>
+                </header>
+                <pre class="code">
+                <code>&lt;dialog id="dlg"&gt;
+                  &lt;p&gt;Dialog content&lt;/p&gt;
+                  &lt;button&gt;Close&lt;/button&gt;
+                &lt;/dialog&gt;</code></pre>
+                <div class="callout tip">
+                  <strong>Tip:</strong> Use <code>dialog.showModal()</code> and handle focus trapping in JS as needed.
+                </div>
+              </div>
+            </section>
+            <!--Template-->
+            <section class="card p-0 mb-4" data-level="advanced" id="adv-template">
+              <div class="card-body p-4">
+                <header class="card-head">
+                  <span class="badge badge-adv">Advanced</span>
+                  <h3>&lt;template&gt;</h3>
+                  <p class="muted">Define reusable HTML fragments (render via JS).</p>
+                </header>
+                <pre class="code">
+                <code>&lt;template id="card"&gt;
+                  &lt;article class="card"&gt;
+                    &lt;h3&gt;&lt;/h3&gt;
+                    &lt;p&gt;&lt;/p&gt;
+                  &lt;/article&gt;
+                &lt;/template&gt;</code></pre>
+              </div>
+            </section>
+            <!--Data attributes-->
+            <section class="card p-0 mb-4" data-level="advanced" id="adv-data">
+              <div class="card-body p-4">
+                <header class="card-head">
+                  <span class="badge badge-adv">Advanced</span>
+                  <h3>Data attributes</h3>
+                  <p class="muted">Store metadata for JS hooks without affecting semantics.</p>
+                </header>
+                <pre class="code">
+                <code>&lt;button data-action="save" data-id="42"&gt;Save&lt;/button&gt;</code>
+                </pre>
+                <div class="callout tip">
+                  <strong>Tip:</strong> Prefer <code>data-*</code> for JS hooks over styling classes (keep concerns separate).
+                </div>
+              </div>
+            </section>
+            <!-- All HTML Tags -->
+            <section class="card p-0 mb-4" data-tags="all tags reference elements" id="all-tags">
+              <div class="card-body p-4">
+                <header class="card-head">
+                  <span class="badge badge-adv">
+                  <h2>All HTML Tags Reference</h2>
+                  </span>
+                  <p class="muted">Grouped by purpose. Short descriptions for quick recall.</p>
+                </header>
+                <!-- Document metadata -->
+                <section class="tag-group" data-tags="head meta title link style script base noscript html body" id="tags-document">
+                  <h3>Document metadata</h3>
+                  <p class="muted">Tags used to describe the document, load resources, and control browser behavior.</p>
+                  <div class="table-responsive border rounded-4">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                      <thead class="table-light">
+                        <tr>
+                          <th scope="col">Tag</th>
+                          <th scope="col">What it does</th>
+                          <th scope="col">Common use</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><code>&lt;!doctype html&gt;</code></td>
+                          <td>Declares HTML5 document type.</td>
+                          <td>Always first line.</td>
+                        </tr>
+                        <tr>
+                          <td><code>&lt;html&gt;</code></td>
+                          <td>Root element of the page.</td>
+                          <td>Use <code>lang="en"</code>.</td>
+                        </tr>
+                        <tr>
+                          <td><code>&lt;head&gt;</code></td>
+                          <td>Container for metadata/resources.</td>
+                          <td>Title, meta, css, scripts.</td>
+                        </tr>
+                        <tr>
+                          <td><code>&lt;meta&gt;</code></td>
+                          <td>Defines metadata (charset, viewport, description).</td>
+                          <td>SEO + responsive.</td>
+                        </tr>
+                        <tr>
+                          <td><code>&lt;title&gt;</code></td>
+                          <td>Page title shown in browser/tab.</td>
+                          <td>SEO + UX.</td>
+                        </tr>
+                        <tr>
+                          <td><code>&lt;link&gt;</code></td>
+                          <td>Links external resources.</td>
+                          <td>CSS, favicon, canonical.</td>
+                        </tr>
+                        <tr>
+                          <td><code>&lt;style&gt;</code></td>
+                          <td>Inline CSS.</td>
+                          <td>Small demos; prefer external CSS.</td>
+                        </tr>
+                        <tr>
+                          <td><code>&lt;script&gt;</code></td>
+                          <td>Loads or runs JavaScript.</td>
+                          <td>Use <code>defer</code> for external scripts.</td>
+                        </tr>
+                        <tr>
+                          <td><code>&lt;base&gt;</code></td>
+                          <td>Sets base URL for relative links.</td>
+                          <td>Rare; use carefully.</td>
+                        </tr>
+                        <tr>
+                          <td><code>&lt;noscript&gt;</code></td>
+                          <td>Fallback content when JS disabled.</td>
+                          <td>Message or alternative.</td>
+                        </tr>
+                        <tr>
+                          <td><code>&lt;body&gt;</code></td>
+                          <td>Contains visible page content.</td>
+                          <td>Everything user sees.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+                <!-- Sectioning & structure -->
+                <section class="tag-group" data-tags="header nav main section article aside footer headings h1 h2 h3 h4 h5 h6" id="tags-sectioning">
+                  <h3>Sectioning &amp; structure</h3>
+                  <p class="muted">Landmarks that define layout and meaning (better a11y + SEO).</p>
+                  <div class="table-responsive border rounded-4">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                      <thead class="table-light">
+                        <tr>
+                          <th scope="col" class="w-25">Tag</th>
+                          <th scope="col" class="w-50">What it does</th>
+                          <th scope="col" class="w-25">Common use</th>
+                        </tr>
+                      </thead>                
+                      <tbody>
+                        <tr>
+                          <td class="w-25"><code>&lt;header&gt;</code></td>
+                          <td class="w-50">Intro for page/section.</td>
+                          <td class="w-25">Logo, title, nav.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;nav&gt;</code></td>
+                          <td class="w-50">Navigation links landmark.</td>
+                          <td class="w-25">Main menu, footer links.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;main&gt;</code></td>
+                          <td class="w-50">Main unique content of the page.</td>
+                          <td class="w-25">Only one per page.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;section&gt;</code></td>
+                          <td class="w-50">Thematic grouping of content.</td>
+                          <td class="w-25">Should have a heading.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;article&gt;</code></td>
+                          <td class="w-50">Self-contained content.</td>
+                          <td class="w-25">Blog post, comment, card.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;aside&gt;</code></td>
+                          <td class="w-50">Complementary content.</td>
+                          <td class="w-25">Related posts, sidebar.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;footer&gt;</code></td>
+                          <td class="w-50">Footer for page/section.</td>
+                          <td class="w-25">Copyright, legal, nav.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;h1&gt;…&lt;h6&gt;</code></td>
+                          <td class="w-50">Headings (outline structure).</td>
+                          <td class="w-25">Don’t skip levels randomly.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>                
+                </section>
+                <!-- Text content -->
+                <section class="tag-group" data-tags="p div hr br pre blockquote ul ol li dl dt dd figure figcaption" id="tags-text">
+                  <h3>Text content</h3>
+                  <p class="muted">Block-level elements for paragraphs, grouping, lists, and quotes.</p>
+                  <div class="table-responsive border rounded-4">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                      <thead class="table-light">
+                        <tr>
+                          <th scope="col" class="w-25">Tag</th>
+                          <th scope="col" class="w-50">What it does</th>
+                          <th scope="col" class="w-25">Common use</th>
+                        </tr>
+                      </thead>                
+                      <tbody>
+                        <tr>
+                          <td class="w-25"><code>&lt;p&gt;</code></td>
+                          <td class="w-50">Paragraph text.</td>
+                          <td class="w-25">Body content.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;div&gt;</code></td>
+                          <td class="w-50">Generic container (no meaning).</td>
+                          <td class="w-25">Styling wrapper only.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;hr&gt;</code></td>
+                          <td class="w-50">Thematic break/divider.</td>
+                          <td class="w-25">Separate sections in content.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;br&gt;</code></td>
+                          <td class="w-50">Line break.</td>
+                          <td class="w-25">Poetry/addresses; avoid for layout.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;pre&gt;</code></td>
+                          <td class="w-50">Preformatted text.</td>
+                          <td class="w-25">Code blocks (with <code>&lt;code&gt;</code>).</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;blockquote&gt;</code></td>
+                          <td class="w-50">Quoted block content.</td>
+                          <td class="w-25">Long quotes.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;ul&gt;</code></td>
+                          <td class="w-50">Unordered list.</td>
+                          <td class="w-25">Bullet lists.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;ol&gt;</code></td>
+                          <td class="w-50">Ordered list.</td>
+                          <td class="w-25">Steps/instructions.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;li&gt;</code></td>
+                          <td class="w-50">List item.</td>
+                          <td class="w-25">Only valid child of <code>ul/ol</code>.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;dl&gt;</code></td>
+                          <td class="w-50">Description list container.</td>
+                          <td class="w-25">Glossary/term lists.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;dt&gt;</code></td>
+                          <td class="w-50">Term/name.</td>
+                          <td class="w-25">Inside <code>dl</code>.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;dd&gt;</code></td>
+                          <td class="w-50">Description/details for a term.</td>
+                          <td class="w-25">Inside <code>dl</code>.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;figure&gt;</code></td>
+                          <td class="w-50">Self-contained media block.</td>
+                          <td class="w-25">Image + caption grouping.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;figcaption&gt;</code></td>
+                          <td class="w-50">Caption for a figure.</td>
+                          <td class="w-25">Explains image/chart.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>                
+                </section>
+                <!-- Inline text semantics -->
+                <section class="tag-group" data-tags="a span strong em mark small sub sup code kbd samp var time cite abbr" id="tags-inline">
+                  <h3>Inline text semantics</h3>
+                  <p class="muted">Inline elements that add meaning to text (emphasis, code, abbreviations, etc.).</p>
+                  <div class="table-responsive border rounded-4">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                      <thead class="table-light">
+                        <tr>
+                          <th scope="col" class="w-25">Tag</th>
+                          <th scope="col" class="w-50">What it does</th>
+                          <th scope="col" class="w-25">Common use</th>
+                        </tr>
+                      </thead>                
+                      <tbody>
+                        <tr>
+                          <td class="w-25"><code>&lt;a&gt;</code></td>
+                          <td class="w-50">Hyperlink to another resource.</td>
+                          <td class="w-25">Navigation, references.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;span&gt;</code></td>
+                          <td class="w-50">Generic inline container.</td>
+                          <td class="w-25">Styling small parts of text.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;strong&gt;</code></td>
+                          <td class="w-50">Strong importance.</td>
+                          <td class="w-25">Warnings, key words.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;em&gt;</code></td>
+                          <td class="w-50">Emphasis (changes meaning).</td>
+                          <td class="w-25">Stress or emphasis in sentence.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;mark&gt;</code></td>
+                          <td class="w-50">Highlighted text.</td>
+                          <td class="w-25">Search highlights.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;small&gt;</code></td>
+                          <td class="w-50">Side comments/fine print.</td>
+                          <td class="w-25">Legal notes, footers.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;sub&gt;</code></td>
+                          <td class="w-50">Subscript.</td>
+                          <td class="w-25">Chemical formulas.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;sup&gt;</code></td>
+                          <td class="w-50">Superscript.</td>
+                          <td class="w-25">Footnotes, powers.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;code&gt;</code></td>
+                          <td class="w-50">Inline code.</td>
+                          <td class="w-25">Function names, snippets.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;kbd&gt;</code></td>
+                          <td class="w-50">User input (keyboard).</td>
+                          <td class="w-25">“Press Ctrl+C”.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;samp&gt;</code></td>
+                          <td class="w-50">Sample output.</td>
+                          <td class="w-25">Terminal output.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;var&gt;</code></td>
+                          <td class="w-50">Variable name.</td>
+                          <td class="w-25">Math/programming text.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;time&gt;</code></td>
+                          <td class="w-50">Machine-readable time/date.</td>
+                          <td class="w-25"><code>datetime="2026-02-13"</code>.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;cite&gt;</code></td>
+                          <td class="w-50">Title of a cited work.</td>
+                          <td class="w-25">Book/movie/article title.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;abbr&gt;</code></td>
+                          <td class="w-50">Abbreviation with expansion.</td>
+                          <td class="w-25"><code>&lt;abbr title="World Health Organization"&gt;WHO&lt;/abbr&gt;</code>.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>             
+                </section>
+                <!-- Forms -->
+                <section class="tag-group" data-tags="form label input textarea select option optgroup button fieldset legend datalist output meter progress" id="tags-forms">
+                  <h3>Forms</h3>
+                  <p class="muted">Collect user input with accessible labels and appropriate types.</p>
+                  <div class="table-responsive border rounded-4">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                      <thead class="table-light">
+                        <tr>
+                          <th scope="col" class="w-25">Tag</th>
+                          <th scope="col" class="w-50">What it does</th>
+                          <th scope="col" class="w-25">Common use</th>
+                        </tr>
+                      </thead>                
+                      <tbody>
+                        <tr>
+                          <td class="w-25"><code>&lt;form&gt;</code></td>
+                          <td class="w-50">Form container.</td>
+                          <td class="w-25">Login, contact, checkout.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;label&gt;</code></td>
+                          <td class="w-50">Accessible label for a control.</td>
+                          <td class="w-25">Use <code>for</code> + <code>id</code>.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;input&gt;</code></td>
+                          <td class="w-50">Single-line field (many types).</td>
+                          <td class="w-25">email, password, checkbox, etc.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;textarea&gt;</code></td>
+                          <td class="w-50">Multi-line text field.</td>
+                          <td class="w-25">Messages, comments.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;select&gt;</code></td>
+                          <td class="w-50">Dropdown menu.</td>
+                          <td class="w-25">Pick one option.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;option&gt;</code></td>
+                          <td class="w-50">Option in a select.</td>
+                          <td class="w-25">Inside <code>select</code>.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;optgroup&gt;</code></td>
+                          <td class="w-50">Groups options.</td>
+                          <td class="w-25">Category grouping in dropdown.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;button&gt;</code></td>
+                          <td class="w-50">Clickable button.</td>
+                          <td class="w-25">Use for actions (submit, open modal).</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;fieldset&gt;</code></td>
+                          <td class="w-50">Groups related fields.</td>
+                          <td class="w-25">Checkout sections.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;legend&gt;</code></td>
+                          <td class="w-50">Title for a fieldset.</td>
+                          <td class="w-25">Improves a11y for group context.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;datalist&gt;</code></td>
+                          <td class="w-50">Autocomplete suggestions list.</td>
+                          <td class="w-25">Used with <code>input list</code>.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;output&gt;</code></td>
+                          <td class="w-50">Displays calculated result.</td>
+                          <td class="w-25">Live calculator UI.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;meter&gt;</code></td>
+                          <td class="w-50">Scalar measurement within a range.</td>
+                          <td class="w-25">Disk usage, score.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;progress&gt;</code></td>
+                          <td class="w-50">Progress indicator.</td>
+                          <td class="w-25">Upload progress.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+                <!-- Media & embedded -->
+                <section class="tag-group" data-tags="img picture source video audio track iframe embed object canvas svg" id="tags-media">
+                  <h3>Media &amp; embedded</h3>
+                  <p class="muted">Display images, video/audio, and embed external content.</p>
+                  <div class="table-responsive border rounded-4">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                      <thead class="table-light">
+                        <tr>
+                          <th scope="col" class="w-25">Tag</th>
+                          <th scope="col" class="w-50">What it does</th>
+                          <th scope="col" class="w-25">Common use</th>
+                        </tr>
+                      </thead>                
+                      <tbody>
+                        <tr>
+                          <td class="w-25"><code>&lt;img&gt;</code></td>
+                          <td class="w-50">Image element.</td>
+                          <td class="w-25">Always provide <code>alt</code>.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;picture&gt;</code></td>
+                          <td class="w-50">Responsive images container.</td>
+                          <td class="w-25">Serve different images by media.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;source&gt;</code></td>
+                          <td class="w-50">Media source for <code>picture/video/audio</code>.</td>
+                          <td class="w-25">Multiple formats/sizes.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;video&gt;</code></td>
+                          <td class="w-50">Embedded video player.</td>
+                          <td class="w-25">MP4/WebM with controls.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;audio&gt;</code></td>
+                          <td class="w-50">Embedded audio player.</td>
+                          <td class="w-25">Podcasts, sound previews.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;track&gt;</code></td>
+                          <td class="w-50">Text tracks (subtitles/captions).</td>
+                          <td class="w-25">Accessibility for video.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;iframe&gt;</code></td>
+                          <td class="w-50">Embeds another webpage.</td>
+                          <td class="w-25">Maps, YouTube embeds.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;embed&gt;</code></td>
+                          <td class="w-50">Embeds external content.</td>
+                          <td class="w-25">PDF embed (less common).</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;object&gt;</code></td>
+                          <td class="w-50">Embeds external resource.</td>
+                          <td class="w-25">Legacy; use carefully.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;canvas&gt;</code></td>
+                          <td class="w-50">Bitmap drawing surface.</td>
+                          <td class="w-25">Games, charts (JS-driven).</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;svg&gt;</code></td>
+                          <td class="w-50">Vector graphics container.</td>
+                          <td class="w-25">Icons, diagrams.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+                <!-- Tables -->
+                <section class="tag-group" data-tags="table caption thead tbody tfoot tr th td col colgroup" id="tags-tables">
+                  <h3>Tables</h3>
+                  <p class="muted">Use for data tables (not layout). Add <code>caption</code> and <code>th scope</code> for accessibility.</p>
+                  <div class="table-responsive border rounded-4">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                      <thead class="table-light">
+                        <tr>
+                          <th scope="col" class="w-25">Tag</th>
+                          <th scope="col" class="w-50">What it does</th>
+                          <th scope="col" class="w-25">Common use</th>
+                        </tr>
+                      </thead>                
+                      <tbody>
+                        <tr>
+                          <td class="w-25"><code>&lt;table&gt;</code></td>
+                          <td class="w-50">Table container.</td>
+                          <td class="w-25">Tabular data.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;caption&gt;</code></td>
+                          <td class="w-50">Table title/summary.</td>
+                          <td class="w-25">Helps screen readers.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;thead&gt;</code></td>
+                          <td class="w-50">Header row group.</td>
+                          <td class="w-25">Column labels.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;tbody&gt;</code></td>
+                          <td class="w-50">Main body rows.</td>
+                          <td class="w-25">Most data lives here.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;tfoot&gt;</code></td>
+                          <td class="w-50">Footer row group.</td>
+                          <td class="w-25">Totals/summary.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;tr&gt;</code></td>
+                          <td class="w-50">Table row.</td>
+                          <td class="w-25">Contains <code>th/td</code>.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;th&gt;</code></td>
+                          <td class="w-50">Header cell.</td>
+                          <td class="w-25">Use <code>scope</code>.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;td&gt;</code></td>
+                          <td class="w-50">Data cell.</td>
+                          <td class="w-25">Actual values.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;col&gt;</code></td>
+                          <td class="w-50">Defines column properties.</td>
+                          <td class="w-25">Styling columns.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;colgroup&gt;</code></td>
+                          <td class="w-50">Groups columns.</td>
+                          <td class="w-25">Apply column styles in groups.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+                <!-- Interactive -->
+                <section class="tag-group" data-tags="details summary dialog" id="tags-interactive">
+                  <h3>Interactive</h3>
+                  <p class="muted">Built-in interactive HTML elements (often paired with CSS/JS).</p>
+                  <div class="table-responsive border rounded-4">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                      <thead class="table-light">
+                        <tr>
+                          <th scope="col" class="w-25">Tag</th>
+                          <th scope="col" class="w-50">What it does</th>
+                          <th scope="col" class="w-25">Common use</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="w-25"><code>&lt;details&gt;</code></td>
+                          <td class="w-50">Expandable disclosure widget.</td>
+                          <td class="w-25">FAQs, notes.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;summary&gt;</code></td>
+                          <td class="w-50">Clickable title for details.</td>
+                          <td class="w-25">First child of <code>details</code>.</td>
+                        </tr>                
+                        <tr>
+                          <td class="w-25"><code>&lt;dialog&gt;</code></td>
+                          <td class="w-50">Native dialog/modal.</td>
+                          <td class="w-25">Popups with JS control.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+                <!-- Scripting & templates -->
+                <section class="tag-group" data-tags="script noscript template slot" id="tags-scripting">
+                  <h3>Scripting &amp; templates</h3>
+                  <p class="muted">Used by JavaScript apps and Web Components.</p>
+                  <div class="table-responsive border rounded-4">
+                    <table class="table table-sm table-hover align-middle mb-0">
+                      <thead class="table-light">
+                        <tr>
+                          <th scope="col" class="w-25">Tag</th>
+                          <th scope="col" class="w-50">What it does</th>
+                          <th scope="col" class="w-25">Common use</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="w-25"><code>&lt;script&gt;</code></td>
+                          <td class="w-50">Runs/loads JS.</td>
+                          <td class="w-25">Use <code>defer</code> for external JS.</td>
+                        </tr>
+                        <tr>
+                          <td class="w-25"><code>&lt;noscript&gt;</code></td>
+                          <td class="w-50">Fallback content if JS disabled.</td>
+                          <td class="w-25">“Enable JavaScript” message.</td>
+                        </tr>
+                        <tr>
+                          <td class="w-25"><code>&lt;template&gt;</code></td>
+                          <td class="w-50">HTML fragment not rendered until used.</td>
+                          <td class="w-25">Cloning UI in JS.</td>
+                        </tr>            
+                        <tr>
+                          <td class="w-25"><code>&lt;slot&gt;</code></td>
+                          <td class="w-50">Placeholder for Web Components content.</td>
+                          <td class="w-25">Custom elements (advanced).</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+            </section>
+
+            <footer class="page-footer">
+              <p class="muted">
+                      Next: We’ll create the CSS and JavaScript cheat sheets using the same structure.
+              </p>
+            </footer>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <!-- Placeholder anchors for future tabs -->
+    <div hidden="" id="css"></div>
+    <div hidden="" id="js"></div>
+
+    <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" 
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+    <script>
+      // Sidebar search (filters links)
+      (function () {
+        const input = document.getElementById('navSearch');
+        const list = document.querySelectorAll('#sideNav .list-group-item');
+        if (!input || !list.length) return;
+
+        input.addEventListener('input', function () {
+          const q = this.value.trim().toLowerCase();
+          list.forEach(a => {
+            const show = !q || a.textContent.toLowerCase().includes(q) || (a.getAttribute('href') || '').toLowerCase().includes(q);
+            a.classList.toggle('d-none', !show);
+          });
+        });
+      })();
+
+      // Add "Copy" buttons to code blocks
+      (function () {
+        const blocks = document.querySelectorAll('pre.code');
+        if (!blocks.length) return;
+
+        blocks.forEach((pre) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-sm btn-outline-secondary float-end mb-2';
+          btn.textContent = 'Copy';
+          btn.addEventListener('click', async () => {
+            const code = pre.querySelector('code');
+            if (!code) return;
+            try {
+              await navigator.clipboard.writeText(code.textContent);
+              btn.textContent = 'Copied!';
+              setTimeout(() => btn.textContent = 'Copy', 900);
+            } catch (e) {
+              btn.textContent = 'Copy failed';
+              setTimeout(() => btn.textContent = 'Copy', 900);
+            }
+          });
+
+          // Put button before the <code> block (inside pre)
+          pre.insertBefore(btn, pre.firstChild);
+        });
+      })();
+    </script>
+  </body>
+</html>

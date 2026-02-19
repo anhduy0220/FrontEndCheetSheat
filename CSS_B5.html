@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Cheat Sheets | CSS
+  </title>
+  <meta content="A bright, visual CSS cheat sheet with Basic and Advanced topics." name="description"/>
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet">
+  </link>
+ </head>
+ <body>
+  <div id="top">
+  </div>
+  <a class="skip-link" href="#main">
+   Skip to content
+  </a>
+  <nav class="navbar navbar-expand-lg topbar">
+   <div class="container cs-container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="HTML_B5.html">
+     <span aria-hidden="true" class="logo">
+      ⌁
+     </span>
+     <span class="d-none d-sm-inline">
+      <span class="fw-bold">
+       Cheat Sheets
+      </span>
+      <span class="d-block small text-body-secondary">
+       Quick reference for real-world front-end work
+      </span>
+     </span>
+    </a>
+    <div class="d-flex align-items-center gap-2">
+     <div class="d-lg-none">
+      <button aria-controls="sidebar" class="btn btn-outline-primary btn-sm" data-bs-target="#sidebar" data-bs-toggle="offcanvas" type="button">
+       Menu
+      </button>
+     </div>
+     <button aria-controls="topNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#topNav" data-bs-toggle="collapse" type="button">
+      <span class="navbar-toggler-icon">
+      </span>
+     </button>
+    </div>
+    <div class="collapse navbar-collapse" id="topNav">
+     <ul class="navbar-nav ms-auto mb-2 mb-lg-0 nav nav-pills cs-tabs">
+      <li class="nav-item">
+       <a class="nav-link" href="HTML_B5.html">
+        HTML
+       </a>
+      </li>
+      <li class="nav-item">
+       <a aria-current="page" class="nav-link active" href="CSS_B5.html">
+        CSS
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="JavaScript_B5.html">
+        JavaScript
+       </a>
+      </li>
+      <li class="nav-item"><a class="nav-link" href="Bootstrap_B5.html">Bootstrap 5</a></li>
+     </ul>
+    </div>
+   </div>
+  </nav>
+  <div class="container cs-container py-4" id="css">
+   <div class="row g-4">
+    <div class="col-12 col-lg-3">
+     <div aria-labelledby="sidebarLabel" class="offcanvas-lg offcanvas-start cs-sidebar" id="sidebar" tabindex="-1">
+      <div class="offcanvas-header d-lg-none">
+       <h5 class="offcanvas-title" id="sidebarLabel">
+        CSS Menu
+       </h5>
+       <button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" type="button">
+       </button>
+      </div>
+      <div class="offcanvas-body p-0">
+       <div class="menu-card">
+        <h2 class="menu-title">
+         CSS Menu
+        </h2>
+        <p class="menu-hint">
+         Search or expand groups, then jump to sections.
+        </p>
+        <div class="mt-3">
+         <label class="form-label small text-body-secondary mb-1" for="navSearch">
+          Quick search
+         </label>
+         <input class="form-control form-control-sm" id="navSearch" placeholder="Type to filter menu…" type="search"/>
+        </div>
+        <div class="accordion accordion-flush mt-3" id="sideNav">
+         <div class="accordion-item">
+          <h2 class="accordion-header" id="heading1">
+           <button aria-controls="collapse1" aria-expanded="true" class="accordion-button" data-bs-target="#collapse1" data-bs-toggle="collapse" type="button">
+            Basic
+           </button>
+          </h2>
+          <div aria-labelledby="heading1" class="accordion-collapse collapse show" data-bs-parent="#sideNav" id="collapse1">
+           <div class="accordion-body p-0">
+            <div class="list-group list-group-flush">
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-selectors">
+              Selectors
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-box-model">
+              Box model
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-units">
+              Units
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-typography">
+              Typography
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-colors">
+              Colors
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#basic-layout">
+              Layout basics
+             </a>
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="accordion-item">
+          <h2 class="accordion-header" id="heading2">
+           <button aria-controls="collapse2" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse2" data-bs-toggle="collapse" type="button">
+            Advanced
+           </button>
+          </h2>
+          <div aria-labelledby="heading2" class="accordion-collapse collapse" data-bs-parent="#sideNav" id="collapse2">
+           <div class="accordion-body p-0">
+            <div class="list-group list-group-flush">
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-specificity">
+              Specificity &amp; cascade
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-flex">
+              Flexbox deep
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-grid">
+              Grid deep
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-responsive">
+              Responsive patterns
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-motion">
+              Transitions &amp; motion
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-a11y">
+              Focus &amp; accessibility
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-variables">
+              CSS variables &amp; theming
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#adv-container-queries">
+              Container queries
+             </a>
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="accordion-item">
+          <h2 class="accordion-header" id="heading3">
+           <button aria-controls="collapse3" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapse3" data-bs-toggle="collapse" type="button">
+            Reference
+           </button>
+          </h2>
+          <div aria-labelledby="heading3" class="accordion-collapse collapse" data-bs-parent="#sideNav" id="collapse3">
+           <div class="accordion-body p-0">
+            <div class="list-group list-group-flush">
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#ref-properties">
+              Common properties
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#ref-functions">
+              Useful functions
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#ref-snippets">
+              Snippets
+             </a>
+             <a class="list-group-item list-group-item-action py-2" data-bs-dismiss="offcanvas" href="#bootstrap-css">
+              Bootstrap + CSS tips
+             </a>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="alert alert-info mt-3 mb-0 small" role="note">
+         <strong>
+          Rule:
+         </strong>
+         Keep selectors simple. Build reusable components.
+        </div>
+        <div class="d-grid gap-2 mt-3">
+         <button class="btn btn-outline-secondary btn-sm" onclick="window.print()" type="button">
+          Print / Save as PDF
+         </button>
+         <a class="btn btn-outline-primary btn-sm" href="#top">
+          Back to top
+         </a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="col-12 col-lg-9">
+     <main class="position-relative content" data-bs-smooth-scroll="true" data-bs-spy="scroll" data-bs-target="#sideNav" id="main" tabindex="0">
+      <section class="hero mb-4 p-0">
+       <div class="p-4 p-lg-5">
+        <div>
+         <h2 class="hero-title">
+          CSS Cheat Sheet
+         </h2>
+         <p class="hero-text">
+          Focus: selectors, layout (Flex/Grid), responsive strategy, and scalable CSS architecture.
+         </p>
+        </div>
+        <div aria-label="Legend" class="hero-badges">
+         <span class="badge badge-basic">
+          Basic
+         </span>
+         <span class="badge badge-adv">
+          Advanced
+         </span>
+         <span class="badge badge-tip">
+          Tip
+         </span>
+        </div>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="selectors class id element attribute pseudo" id="basic-selectors">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-basic">
+          Basic
+         </span>
+         <h3>
+          Selectors
+         </h3>
+         <p class="muted">
+          Target elements: keep selectors readable and reusable.
+         </p>
+        </header>
+        <pre class="code"><code>/* element */
+p { }
+
+/* class (recommended) */
+.card { }
+
+/* id (avoid for styling) */
+#main { }
+
+/* attribute */
+a[target="_blank"] { }
+
+/* pseudo-class */
+a:hover { }
+input:focus-visible { }</code></pre>
+        <div class="callout tip">
+         <strong>
+          Tip:
+         </strong>
+         Prefer classes over IDs for styling (easier to override and reuse).
+        </div>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="box model margin border padding content box-sizing" id="basic-box-model">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-basic">
+          Basic
+         </span>
+         <h3>
+          Box model
+         </h3>
+         <p class="muted">
+          Every element is a box: content → padding → border → margin.
+         </p>
+        </header>
+        <pre class="code"><code>*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.card {
+  padding: 1rem;   /* inside the border */
+  border: 1px solid #e2e8f0;
+  margin: 1rem 0;  /* outside the border */
+}</code></pre>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="units px rem em vw vh fr clamp" id="basic-units">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-basic">
+          Basic
+         </span>
+         <h3>
+          Units
+         </h3>
+         <p class="muted">
+          Use rem for spacing/text, fr for grid, vw for fluid sizing.
+         </p>
+        </header>
+        <pre class="code"><code>/* rem = root font size */
+padding: 1rem;
+
+/* vw = % of viewport width */
+font-size: 4vw;
+
+/* grid fraction */
+grid-template-columns: 2fr 1fr;
+
+/* responsive sizing */
+font-size: clamp(1rem, 2vw, 1.5rem);</code></pre>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="typography line-height font-family font-size" id="basic-typography">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-basic">
+          Basic
+         </span>
+         <h3>
+          Typography
+         </h3>
+         <p class="muted">
+          Readable defaults: line-height, max width, type scale.
+         </p>
+        </header>
+        <pre class="code"><code>body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+.content {
+  max-width: 70ch; /* comfortable reading width */
+}</code></pre>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="colors hex rgb hsl contrast" id="basic-colors">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-basic">
+          Basic
+         </span>
+         <h3>
+          Colors
+         </h3>
+         <p class="muted">
+          Use consistent palette and maintain contrast.
+         </p>
+        </header>
+        <pre class="code"><code>.btn {
+  background: #2563eb;
+  color: white;
+}
+
+.muted {
+  color: #475569;
+}</code></pre>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="layout display block inline flex grid" id="basic-layout">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-basic">
+          Basic
+         </span>
+         <h3>
+          Layout basics
+         </h3>
+         <p class="muted">
+          Use Flex for 1D alignment, Grid for 2D page layout.
+         </p>
+        </header>
+        <pre class="code"><code>/* Flex: row alignment */
+nav ul {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Grid: page structure */
+.main {
+  display: grid;
+  gap: 2rem;
+}</code></pre>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="specificity cascade important order" id="adv-specificity">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-adv">
+          Advanced
+         </span>
+         <h3>
+          Specificity &amp; cascade
+         </h3>
+         <p class="muted">
+          When rules conflict: specificity → then order → then inheritance.
+         </p>
+        </header>
+        <pre class="code"><code>/* Avoid high specificity */
+header nav ul li a.active { }
+
+/* Prefer low specificity */
+.nav-link.active { }
+
+/* Last rule wins if same specificity */
+.btn { background: blue; }
+.btn { background: green; }</code></pre>
+        <div class="callout warn">
+         <strong>
+          Warning:
+         </strong>
+         Overusing
+         <code>
+          !important
+         </code>
+         is usually a sign of specificity problems.
+        </div>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="flexbox justify-content align-items flex wrap basis grow shrink" id="adv-flex">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-adv">
+          Advanced
+         </span>
+         <h3>
+          Flexbox deep
+         </h3>
+         <p class="muted">
+          Think: one direction. Control growth with
+          <code>
+           flex
+          </code>
+          .
+         </p>
+        </header>
+        <pre class="code"><code>.row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.item {
+  flex: 1 1 240px; /* grow, shrink, basis */
+}</code></pre>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="grid repeat minmax auto-fit auto-fill areas" id="adv-grid">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-adv">
+          Advanced
+         </span>
+         <h3>
+          Grid deep
+         </h3>
+         <p class="muted">
+          Auto-responsive grids without media queries.
+         </p>
+        </header>
+        <pre class="code"><code>.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}</code></pre>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="responsive mobile-first min-width max-width breakpoints" id="adv-responsive">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-adv">
+          Advanced
+         </span>
+         <h3>
+          Responsive patterns
+         </h3>
+         <p class="muted">
+          Mobile-first: start simple, enhance with
+          <code>
+           min-width
+          </code>
+          .
+         </p>
+        </header>
+        <pre class="code"><code>.layout { grid-template-columns: 1fr; }
+
+@media (min-width: 768px) {
+  .layout { grid-template-columns: 2fr 1fr; }
+}</code></pre>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="transition transform hover focus animation motion" id="adv-motion">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-adv">
+          Advanced
+         </span>
+         <h3>
+          Transitions &amp; motion
+         </h3>
+         <p class="muted">
+          Subtle motion makes UI feel premium.
+         </p>
+        </header>
+        <pre class="code"><code>.btn {
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(2,6,23,.12);
+}</code></pre>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="focus focus-visible outline keyboard accessibility" id="adv-a11y">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-adv">
+          Advanced
+         </span>
+         <h3>
+          Focus &amp; accessibility
+         </h3>
+         <p class="muted">
+          Always show keyboard focus (but avoid noisy focus for mouse clicks).
+         </p>
+        </header>
+        <pre class="code"><code>a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(37,99,235,.55);
+  outline-offset: 3px;
+}</code></pre>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="css variables theming root prefers-color-scheme" id="adv-variables">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-adv">
+          Advanced
+         </span>
+         <h3>
+          CSS variables &amp; theming
+         </h3>
+         <p class="muted">
+          Design tokens: colors/spacing in one place.
+         </p>
+        </header>
+        <pre class="code"><code>:root {
+  --bg: white;
+  --text: #0f172a;
+  --space-2: 1rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --text: #e9ecf1;
+  }
+}</code></pre>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="container queries @container" id="adv-container-queries">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-adv">
+          Advanced
+         </span>
+         <h3>
+          Container queries
+         </h3>
+         <p class="muted">
+          Make components responsive to their container size, not the viewport.
+         </p>
+        </header>
+        <pre class="code"><code>.panel {
+  container-type: inline-size;
+}
+
+@container (min-width: 600px) {
+  .panel {
+    display: flex;
+    gap: 1rem;
+  }
+}</code></pre>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="properties common background color border padding margin display" id="ref-properties">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-tip">
+          Tip
+         </span>
+         <h3>
+          Common properties (fast list)
+         </h3>
+         <p class="muted">
+          The ones you’ll use daily.
+         </p>
+        </header>
+        <ul class="bullets">
+         <li>
+          <code>
+           display
+          </code>
+          ,
+          <code>
+           gap
+          </code>
+          ,
+          <code>
+           position
+          </code>
+          ,
+          <code>
+           z-index
+          </code>
+         </li>
+         <li>
+          <code>
+           margin
+          </code>
+          ,
+          <code>
+           padding
+          </code>
+          ,
+          <code>
+           border
+          </code>
+          ,
+          <code>
+           border-radius
+          </code>
+         </li>
+         <li>
+          <code>
+           background
+          </code>
+          ,
+          <code>
+           color
+          </code>
+          ,
+          <code>
+           box-shadow
+          </code>
+         </li>
+         <li>
+          <code>
+           font-size
+          </code>
+          ,
+          <code>
+           line-height
+          </code>
+          ,
+          <code>
+           font-weight
+          </code>
+         </li>
+         <li>
+          <code>
+           width
+          </code>
+          ,
+          <code>
+           max-width
+          </code>
+          ,
+          <code>
+           min-height
+          </code>
+          ,
+          <code>
+           aspect-ratio
+          </code>
+         </li>
+        </ul>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="functions clamp min max calc minmax repeat" id="ref-functions">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-tip">
+          Tip
+         </span>
+         <h3>
+          Useful functions
+         </h3>
+         <p class="muted">
+          Modern responsive CSS tools.
+         </p>
+        </header>
+        <pre class="code"><code>clamp(min, preferred, max)
+min()
+max()
+calc()
+minmax()
+repeat()</code></pre>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" data-tags="snippets reset" id="ref-snippets">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-tip">
+          Tip
+         </span>
+         <h3>
+          Snippets
+         </h3>
+         <p class="muted">
+          Copy-paste starting points.
+         </p>
+        </header>
+        <pre class="code"><code>/* Reset */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body { margin: 0; line-height: 1.6; }
+
+/* Fluid grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}</code></pre>
+       </div>
+      </section>
+      <section class="card p-0 mb-4" id="bootstrap-css">
+       <div class="card-body p-4">
+        <header class="card-head">
+         <span class="badge badge-tip">
+          Tip
+         </span>
+         <h3>
+          Bootstrap 5 + custom CSS (real-world workflow)
+         </h3>
+         <p class="muted">
+          How to combine utilities + your own CSS without fighting the framework.
+         </p>
+        </header>
+        <ul class="bullets">
+         <li>
+          <strong>
+           Use utilities first
+          </strong>
+          (
+          <code>
+           mt-3
+          </code>
+          ,
+          <code>
+           d-flex
+          </code>
+          ,
+          <code>
+           gap-2
+          </code>
+          ) for 80% of layout tweaks.
+         </li>
+         <li>
+          Put “design tokens” in
+          <code>
+           :root
+          </code>
+          (colors, spacing) and reuse across components.
+         </li>
+         <li>
+          Override Bootstrap safely by adding your stylesheet
+          <em>
+           after
+          </em>
+          Bootstrap and avoiding
+          <code>
+           !important
+          </code>
+          unless necessary.
+         </li>
+         <li>
+          Prefer component classes (e.g.
+          <code>
+           .product-card
+          </code>
+          ) over styling raw elements globally (
+          <code>
+           div
+          </code>
+          ,
+          <code>
+           p
+          </code>
+          ).
+         </li>
+         <li>
+          When a style doesn’t apply: check
+          <strong>
+           specificity
+          </strong>
+          and whether a utility class overrides it.
+         </li>
+        </ul>
+       </div>
+      </section>
+      <footer class="page-footer">
+       <p class="muted">
+        Tip: Practice by recreating a small layout (navbar + cards + footer) using Flex/Grid and a mobile-first approach.
+       </p>
+      </footer>
+     </main>
+    </div>
+   </div>
+  </div>
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script>
+   // Sidebar search (filters links)
+      (function () {
+        const input = document.getElementById('navSearch');
+        const list = document.querySelectorAll('#sideNav .list-group-item');
+        if (!input || !list.length) return;
+
+        input.addEventListener('input', function () {
+          const q = this.value.trim().toLowerCase();
+          list.forEach(a => {
+            const text = (a.textContent || '').toLowerCase();
+            const href = (a.getAttribute('href') || '').toLowerCase();
+            const show = !q || text.includes(q) || href.includes(q);
+            a.classList.toggle('d-none', !show);
+          });
+        });
+      })();
+
+      // Add "Copy" buttons to code blocks
+      (function () {
+        const blocks = document.querySelectorAll('pre.code');
+        if (!blocks.length) return;
+
+        blocks.forEach((pre) => {
+          const existing = pre.querySelector('button[data-copy]');
+          if (existing) return;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.copy = 'true';
+          btn.className = 'btn btn-sm btn-outline-secondary float-end mb-2';
+          btn.textContent = 'Copy';
+          btn.addEventListener('click', async () => {
+            const code = pre.querySelector('code');
+            if (!code) return;
+            try {
+              await navigator.clipboard.writeText(code.textContent);
+              btn.textContent = 'Copied!';
+              setTimeout(() => btn.textContent = 'Copy', 900);
+            } catch (e) {
+              // fallback
+              try {
+                const range = document.createRange();
+                range.selectNodeContents(code);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+                document.execCommand('copy');
+                sel.removeAllRanges();
+                btn.textContent = 'Copied!';
+              } catch (_) {
+                btn.textContent = 'Copy failed';
+              }
+              setTimeout(() => btn.textContent = 'Copy', 900);
+            }
+          });
+
+          pre.insertBefore(btn, pre.firstChild);
+        });
+      })();
+  </script>
+ </body>
+</html>
